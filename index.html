@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>霓虹狂飙</title>
-<meta name="claude:search" content="一个在浏览器里玩的第三人称开放世界动作游戏。黄昏下的海滨城市有玻璃大楼、商铺招牌、红绿灯和行道树，一座跨海悬索大桥通往南边有酒店和灯塔的小岛。玩家可以步行、用手枪霰弹枪步枪射击、和路人警察及岛上居民对话、抢车、开按真实比例做的轿车掀背车皮卡跑车漂移氮气加速，还能去机场开战斗机、截击机、螺旋桨教练机和四发运输机，或者驾驶观光直升机和武装直升机。在警察面前持枪会被通缉，高星级时警车会开枪、警用直升机会用探照灯追踪。类似开放世界犯罪动作和街头赛车游戏的玩法。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<title>霓虹狂飙 · AFTERGLOW</title>
 <style>
 :root{color-scheme:dark;--ink:#f4f1ff;--pink:#ff3d8b;--cyan:#2ee6ff;--gold:#ffc83d;--panel:rgba(12,10,24,.74)}
 *{box-sizing:border-box;min-width:0}
@@ -57,22 +55,43 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 #dopts button{all:unset;cursor:pointer;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.07);font-size:16px;min-height:26px}
 #dopts button:hover,#dopts button:focus-visible{background:rgba(46,230,255,.22);outline:2px solid var(--cyan)}
 #dopts kbd{margin-right:8px}
-#intro{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(18,10,30,.25),rgba(14,8,26,.9) 70%);padding:16px;overflow:auto}
-#card{max-width:960px;width:100%}
-#card h1{font-family:"ZCOOL QingKe HuangYou",system-ui;font-weight:400;font-size:clamp(52px,11vw,104px);line-height:1;margin:0;color:#fff;text-shadow:0 0 24px var(--pink),0 0 60px rgba(46,230,255,.5)}
-#card p.lead{font-size:18px;margin:10px 0 18px;max-width:62ch}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.cols section{background:var(--panel);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c)}
-.cols h2{margin:0 0 6px;font-size:16px;color:var(--c)}
-.cols ul{margin:0;padding:0;list-style:none;font-size:14px}
-.cols li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
-kbd{font-family:"Russo One",system-ui;font-size:12px;background:#ffffff1f;border-radius:4px;padding:1px 6px;white-space:nowrap}
-#go{margin-top:20px;font:22px "ZCOOL QingKe HuangYou",system-ui;color:#fff;background:linear-gradient(90deg,var(--pink),#ff7a3d);border:0;border-radius:12px;padding:12px 40px;cursor:pointer;box-shadow:0 6px 30px rgba(255,61,139,.5);min-height:44px}
-#go:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-#note{font-size:13px;opacity:.7;margin-top:10px}
-#load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px}
+#intro{position:fixed;inset:0;background:linear-gradient(0deg,#050a19df,transparent 22%),radial-gradient(ellipse 45% 35% at 0% 8%,#051124aa,transparent),linear-gradient(90deg,rgba(5,12,30,.36),transparent 30%);color:#fff}
+#brand,#launch{position:absolute;left:5vw}
+#brand{top:9vh}
+#brand .id,#build,#guide,.eyebrow{display:flex;align-items:center;gap:12px;font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:2px}
+#brand svg{width:44px;height:24px}
+#brand h1{font:1000 clamp(44px,6.15vw,118px)/1.25 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;transform:skewX(-12deg);letter-spacing:-.055em;margin:2.5vh 0 1vh;text-shadow:0 4px 28px #07102260}
+#brand h1 span{color:#faff40}
+#brand .en{color:#fff;font:italic 900 clamp(14px,1.45vw,28px)/1 Arial,sans-serif;letter-spacing:.38em}
+#launch{bottom:14vh;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#launch button{cursor:pointer;border:0;display:flex;align-items:center;justify-content:space-between;letter-spacing:.12em;font:800 clamp(16px,1.3vw,22px) system-ui,sans-serif;color:white;padding:12px 22px;width:clamp(196px,17vw,302px);background:#111b30c9;clip-path:polygon(0 0,100% 0,100% 78%,94% 100%,0 100%)}
+#launch #go{color:#070c19;background:#faff40}
+#launch button:is(:hover,:focus-visible),#launch #go:is(:hover,:focus-visible){background:var(--cyan);color:#061022;transform:translateX(5px)}
+#launch button b{font:italic 1000 21px Arial;letter-spacing:-3px;margin-right:5px}
+#guide{position:absolute;left:5vw;bottom:4.2vh;letter-spacing:.06em;font:600 13px system-ui;gap:1.5vw;flex-wrap:wrap}
+#guide span{white-space:nowrap}
+kbd{font:700 12px/1 monospace;border:1px solid #ffffff8c;border-radius:3px;padding:3px 6px;margin-right:6px}
+#build{position:absolute;right:4vw;bottom:4.2vh;color:#bddef7}
+#build i{display:inline-block;width:7px;height:7px;background:#63f8fb;box-shadow:0 0 9px #2de8ff}
+#load{position:fixed;z-index:5;inset:0;display:grid;place-items:center;background:#071023;color:#faff40;font:800 18px system-ui;letter-spacing:.2em}
+#tl{top:4%;left:3%;border-radius:0;border-left:3px solid #faff40;padding:8px 16px;background:linear-gradient(90deg,#071127ee,#071127a1);font-size:13px;line-height:1.8}
+#tl b{color:#faff40;letter-spacing:.14em}
+#hp,#money,#stars,#gauge{right:3%}
+#stars{top:2%;font-size:22px}
+#hp{top:calc(2% + 36px);width:135px;height:4px}#hp div{background:#71ffe1}
+#money{top:calc(2% + 44px);font-size:18px;color:white}
+#map{left:3%;bottom:4%;width:clamp(118px,14vw,192px);height:auto;border:2px solid #b7eeffab;box-shadow:0 2px 20px #03172988}
+#gauge{bottom:5%;font-style:italic}
+.num{font-family:Arial,system-ui,sans-serif;font-weight:900}
+#spd{letter-spacing:-.07em;font-size:clamp(52px,5.8vw,96px)}
+#sub{font-size:14px}
+#unit{font-size:14px;color:#faff40;text-transform:uppercase}
+.bar{border-radius:0;height:6px;transform:skewX(-20deg)}
+#keys{bottom:4%;opacity:1;color:#e8f8ff;font-size:12px;padding:6px 14px;white-space:normal;max-width:48%;text-align:center}
+#toast{font-size:34px}
 #pause{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,8,25,.45);font-size:20px;pointer-events:none}
-@media(max-width:600px){#spd{font-size:44px}#map{width:130px;height:130px}#keys{display:none}#toast{font-size:30px}}
+@media(max-width:850px){#build{display:none}#guide{font-size:11px}#keys{font-size:11px;max-width:38%}#map{width:110px}.bar{width:140px}}
+@media(max-width:620px),(max-height:500px){#guide{display:none}#launch{bottom:6vh;gap:6px}#launch button{padding:8px 14px;width:162px}#brand{top:6vh}#brand h1{font-size:38px}#tl{font-size:11px}#keys{display:none}#toast{font-size:24px}}
 </style>
 </head>
 <body>
@@ -96,24 +115,25 @@ kbd{font-family:"Russo One",system-ui;font-size:12px;background:#ffffff1f;border
 <div id="dlg"><div id="dname"></div><div id="dtext"></div><div id="dopts"></div></div>
 <div id="pause">点击画面继续（锁定鼠标视角）</div>
 <div id="intro">
-  <div id="card">
-    <h1>霓虹狂飙</h1>
-    <p class="lead">黄昏的港湾市。街上的人会和你聊天，广场角落有人卖枪，机场停着四种飞机和几架直升机，一座跨海大桥通往南边的灯塔岛。抢一辆车，甩掉警察，或者干脆下车和他们对射。别在警察面前亮枪。</p>
-    <div class="cols">
-      <section style="--c:var(--cyan)"><h2>步行与射击</h2><ul>
-        <li>移动 / 跑 / 跳 <kbd>WASD</kbd> <kbd>Shift</kbd> <kbd>Space</kbd></li><li>对话 <kbd>E</kbd> 上下车 <kbd>F</kbd></li><li>射击 / 瞄准 <kbd>左键</kbd> <kbd>右键</kbd></li><li>换枪 / 收枪 / 换弹 <kbd>1 2 3</kbd> <kbd>0</kbd> <kbd>R</kbd></li></ul></section>
-      <section style="--c:var(--pink)"><h2>跑车</h2><ul>
-        <li>油门 / 刹车 <kbd>W</kbd> <kbd>S</kbd></li><li>转向 <kbd>A D</kbd></li><li>手刹漂移 <kbd>Space</kbd></li><li>氮气 <kbd>Shift</kbd></li></ul></section>
-      <section style="--c:var(--gold)"><h2>飞机</h2><ul>
-        <li>推力 <kbd>W</kbd> <kbd>S</kbd></li><li>俯仰 <kbd>↑ ↓</kbd> / 鼠标</li><li>横滚 / 偏航 <kbd>A D</kbd> <kbd>Q E</kbd></li><li>机炮 / 导弹 <kbd>Space</kbd> <kbd>R</kbd></li></ul></section>
-      <section style="--c:#7dffa8"><h2>直升机</h2><ul>
-        <li>上升 / 下降 <kbd>Space</kbd> <kbd>C</kbd></li><li>前后 / 转向 <kbd>W S</kbd> <kbd>A D</kbd></li><li>侧移 <kbd>Q E</kbd> 鼠标转向</li><li>机枪 / 火箭弹 <kbd>左键</kbd> <kbd>R</kbd></li></ul></section>
-    </div>
-    <button id="go">开始游戏</button>
-    <div id="note">需要键盘和鼠标。<kbd>Esc</kbd> 释放鼠标，<kbd>H</kbd> 显示按键，<kbd>M</kbd> 静音，<kbd>I</kbd> 反转飞机俯仰。画面卡顿时会自动降低画质。</div>
+  <div id="brand">
+    <div class="id"><svg viewBox="0 0 50 26" fill="#faff40" aria-hidden="true"><path d="M0 25 14 1H24L10 25ZM14 25 28 1H38L24 25ZM28 25 42 1H50L36 25Z"/></svg>港湾市　/　2089</div>
+    <h1>霓虹<span>狂飙</span></h1>
+    <div class="en">AFTERGLOW</div>
   </div>
+  <div id="launch">
+    <button id="go">驾驶飞车 <b>❯❯</b></button>
+    <button id="walk">广场步行 <b>❯</b></button>
+  </div>
+  <div id="guide">
+    <span><kbd>WASD</kbd>驾驶</span><span><kbd>Space</kbd>上升</span><span><kbd>C</kbd>下降</span><span><kbd>Shift</kbd>氮气</span><span><kbd>V</kbd>起飞 / 降落</span>
+  </div>
+  <div id="build"><i></i> SKYLINE　/　01</div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="car.js"></script>
+<script src="towers.js"></script>
+<script src="signage.js"></script>
+<script src="viaduct.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -137,9 +157,16 @@ function vnoise(x, z) { const xi = Math.floor(x), zi = Math.floor(z), xf = x - x
 function fbm(x, z) { let s = 0, a = 1, f = 1; for (let i = 0; i < 4; i++) { s += a * vnoise(x * f, z * f); a *= 0.5; f *= 2.03; } return s / 1.875; }
 
 // ================= renderer & scene
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (error) {
+  $('load').textContent = '无法启动 WebGL，请在电脑浏览器中开启硬件加速并重新打开游戏。';
+  throw error;
+}
 renderer.domElement.id = 'gl';
-let pixelRatio = Math.min(devicePixelRatio, 1.5);
+// Cap the initial framebuffer on high-DPI screens before adaptive quality kicks in.
+let pixelRatio = Math.min(devicePixelRatio, 1.5, Math.sqrt(2800000/(innerWidth*innerHeight)));
 renderer.setPixelRatio(pixelRatio);
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -150,9 +177,9 @@ renderer.toneMappingExposure = 1.05;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.15, 9000);
-scene.fog = new THREE.Fog(col(0x7a5466), 350, 3400);
+scene.fog = new THREE.FogExp2(0xb7c8dd, 0.00115);
 
-const sunDir = new V3(-0.62, 0.2, -0.76).normalize();
+const sunDir = new V3(-0.47, 0.035, -0.88).normalize();
 const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: { sun: { value: sunDir }, time: { value: 0 } },
   vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -161,18 +188,18 @@ const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: fals
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
     void main(){vec3 d=normalize(vP);float y=d.y;
-      vec3 top=vec3(.13,.17,.36),mid=vec3(.58,.38,.5),hor=vec3(1.,.6,.38),low=vec3(.32,.24,.3);
-      vec3 c=y>0.?mix(hor,mix(mid,top,smoothstep(.1,.55,y)),smoothstep(0.,.16,y)):mix(hor*.85,low,smoothstep(0.,.08,-y));
+      vec3 top=vec3(.22,.48,.82),mid=vec3(.62,.80,.98),hor=vec3(.98,.87,.84);
+      vec3 c=mix(hor,mix(mid,top,smoothstep(.12,.85,y)),smoothstep(-.03,.22,y));
       float s=max(dot(d,sun),0.);
-      c+=vec3(1.,.7,.4)*pow(s,900.)*8.+vec3(1.,.55,.3)*pow(s,10.)*.45+vec3(1.,.45,.3)*pow(s,3.)*.12;
-      if(y>0.){vec2 uv=d.xz/(y+.08)*.9+vec2(time*.004,0.);float cl=smoothstep(.48,.85,fb(uv));
-        vec3 lit=mix(vec3(.42,.3,.42),vec3(1.,.66,.48),clamp(pow(s,2.)*1.4+.15,0.,1.));
-        c=mix(c,lit*(.75+.35*fb(uv*2.)),cl*smoothstep(0.,.2,y)*.9);}
+      if(y>0.){vec2 uv=d.xz/(y+.06)*vec2(.6,1.4)+vec2(time*.004,0.);
+        float cl=smoothstep(.42,.8,fb(uv));
+        c=mix(c,vec3(.99,.95,.99),cl*smoothstep(0.,.12,y)*.45);}
+      c+=vec3(1.,.67,.23)*(.45*pow(s,7.)+.6*pow(s,120.)+4.*pow(s,2800.));
       gl_FragColor=vec4(c,1.);}` });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 32, 16), skyMat); scene.add(sky);
 { // image-based light from the sky
   const eg = new THREE.SphereGeometry(50, 48, 24), ep = eg.attributes.position, ec = new Float32Array(ep.count * 3), v = new V3();
-  const top = new THREE.Color(0.13, 0.17, 0.36), mid = new THREE.Color(0.58, 0.38, 0.5), hor = new THREE.Color(1, 0.6, 0.38), low = new THREE.Color(0.2, 0.15, 0.18), c = new THREE.Color();
+  const top = new THREE.Color(.21,.48,.95), mid = new THREE.Color(.66,.83,1.2), hor = new THREE.Color(1.5,1.3,1.15), low = new THREE.Color(.065,.08,.14), c = new THREE.Color();
   for (let i = 0; i < ep.count; i++) {
     v.fromBufferAttribute(ep, i).normalize(); const y = v.y;
     if (y > 0) c.copy(hor).lerp(mid, smooth(0, 0.16, y)).lerp(top, smooth(0.1, 0.55, y)); else c.copy(hor).multiplyScalar(0.6).lerp(low, smooth(0, 0.15, -y));
@@ -182,14 +209,38 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 32, 16), skyMat); scen
   eg.setAttribute('color', new THREE.BufferAttribute(ec, 3));
   const em = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }); em._lin = true;
   const pm = new THREE.PMREMGenerator(renderer); const es = new THREE.Scene(); es.add(new THREE.Mesh(eg, em));
-  scene.environment = pm.fromScene(es, 0.04).texture; pm.dispose();
+  // A small reflection stage gives the clearcoat defined skyline, window and neon reflections.
+  const box = new THREE.BoxGeometry(), rng = mulberry32(739);
+  function reflector(a, radius, y, w, h, tint) {
+    const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({color: tint}));
+    m.position.set(Math.sin(a)*radius, y, Math.cos(a)*radius);
+    m.scale.set(w,h,.1); m.rotation.y = a; es.add(m);
+  }
+  for (let k = 0; k < 27; k++) {
+    const a = k*2*PI/27, h = 3+rng()*20;
+    reflector(a, 19, h*.5-3, 1+rng()*3.4, h, new THREE.Color(.023,.038,.075));
+    for (let j = 0; j < 5; j++) reflector(a,18.8,h*.7-j*.7-2,2,.15,new THREE.Color(.45,.78,1.55));
+    if (k%3 === 0) reflector(a+.04,18.6,h*.4-2,.32,h*.8,k%2 ? new THREE.Color(5,.01,.4) : new THREE.Color(.1,2.5,6));
+  }
+  scene.environment = pm.fromScene(es, 0).texture; pm.dispose();
+  es.children.forEach(m => m.material.dispose()); box.dispose(); eg.dispose();
 }
-const hemi = new THREE.HemisphereLight(0x9aa4ff, 0x3a2a28, 0.35); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffb27c, 2.2);
+const hemi = new THREE.HemisphereLight(0xb7d7ff, 0x433e6b, 0.55); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffbb75, 1.42);
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 900 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
+// Lens scatter tracks the sun, fading as a tower masks the light.
+const scatter = new THREE.Sprite(new THREE.SpriteMaterial({
+  map:canvasTex(256,256,g => {
+    const tint = g.createRadialGradient(128,128,0,128,128,128);
+    tint.addColorStop(0,'#fffbe0'); tint.addColorStop(.06,'#ffb047dc');
+    tint.addColorStop(.24,'#ff964079'); tint.addColorStop(.6,'#fe7b2522');
+    tint.addColorStop(1,'#ff752000'); g.fillStyle=tint; g.fillRect(0,0,256,256);
+  }), blending:THREE.AdditiveBlending, fog:false, depthTest:false, depthWrite:false, transparent:true, toneMapped:false
+}));
+scatter.renderOrder=99; scatter.scale.set(1350,1350,1); scene.add(scatter);
 const flash = new THREE.PointLight(0xff8833, 0, 120, 2); scene.add(flash);
 const mflash = new THREE.PointLight(0xffc070, 0, 14, 2); scene.add(mflash);
 const headLight = new THREE.SpotLight(0xfff0d0, 0, 90, 0.55, 0.5, 1.2); scene.add(headLight, headLight.target);
@@ -298,7 +349,11 @@ const grassTex = canvasTex(256, 256, (g) => { g.fillStyle = '#ffffff'; g.fillRec
 const parkTex = canvasTex(256, 256, (g) => { g.fillStyle = '#3d5a2e'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 12000; i++) { g.fillStyle = `rgba(${R2() < .5 ? '20,40,10' : '110,150,70'},.35)`; g.fillRect(R2() * 256, R2() * 256, 1, 2 + R2() * 3); } }, true);
 const metalTex = canvasTex(128, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 128, 128); for (let x = 0; x < 128; x += 8) { g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x, 0, 3, 128); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x + 4, 0, 2, 128); } speckle(g, 128, 128, 800, .2, R2); }, true);
 const waterNorm = canvasTex(256, 256, (g) => {
-  const img = g.createImageData(256, 256); const hgt = (x, y) => fbm(x / 22, y / 22) + 0.5 * fbm(x / 9 + 30, y / 9);
+  const img = g.createImageData(256, 256);
+  const heights = new Float32Array(257*257);
+  for (let y=0; y<=256; y++) for (let x=0; x<=256; x++)
+    heights[y*257+x] = fbm(x / 22, y / 22) + .5 * fbm(x / 9 + 30, y / 9);
+  const hgt = (x,y) => heights[y*257+x];
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const dx = hgt(x + 1, y) - hgt(x - 1, y), dy = hgt(x, y + 1) - hgt(x, y - 1); const i = (y * 256 + x) * 4;
     img.data[i] = 128 + dx * 300; img.data[i + 1] = 128 + dy * 300; img.data[i + 2] = 255; img.data[i + 3] = 255; }
   g.putImageData(img, 0, 0);
@@ -365,7 +420,7 @@ function terrain(x, z) {
   return h;
 }
 function groundAt(x, z, y) {
-  let h = terrain(x, z);
+  let h = Math.max(terrain(x,z), viaduct.deck(x,z,y));
   if (h === 0 && isSidewalk(x, z)) h = 0.2;
   for (const r of ramps) {
     const dx = x - r.x, dz = z - r.z; if (dx * dx + dz * dz > r.R2) continue;
@@ -433,6 +488,9 @@ const roadGB = new GB(), xGB = new GB(), zebraGB = new GB();
 const ACs = [], tanks = [], antennas = [], awnings = [], signs = SIGNS.map(() => []);
 const treeList = [], lampList = [], hydrants = [], bins = [], benches = [];
 const blinkPts = [], lampPts = [];
+const cityTools = { THREE, scene, inst, canvasTex, col, mulberry32, blinkPts, GB, roofGB, ACs, antennas, hash2, speckle };
+const towers = createTowers(cityTools);
+const { addSignage, buildSignage } = createSignage(cityTools);
 function building(x, z, w, d, h, style, bi, bj, shopSides) {
   const v = rand() < 0.5 ? 0 : 1, gb = facGB[style + v];
   const uo = ((rand() * 4) | 0) * 0.25, vo = ((rand() * 8) | 0) / 8;
@@ -453,16 +511,12 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
     roofGB.box(ax0, hh, az0, ax0 + t, hh + 1, az1, 6, 6, { top: true }); roofGB.box(ax1 - t, hh, az0, ax1, hh + 1, az1, 6, 6, { top: true });
     const n = 1 + ((rand() * 3) | 0); for (let k = 0; k < n; k++) ACs.push([lerp(ax0 + 2, ax1 - 2, rand()), hh, lerp(az0 + 2, az1 - 2, rand()), rand() * PI, 1.6 + rand(), 1.2, 1.4 + rand()]);
   };
-  if (style === 'glass' && h > 70) {
-    const i1 = Math.min(w, d) * 0.12, h1 = h * 0.58, h2 = h * 0.84;
-    gb.box(x0, base, z0, x1, h1, z1, 12, 28, { uo, vo }); roof(x0, z0, x1, z1, h1);
-    gb.box(x0 + i1, h1, z0 + i1, x1 - i1, h2, z1 - i1, 12, 28, { uo, vo }); roof(x0 + i1, z0 + i1, x1 - i1, z1 - i1, h2);
-    gb.box(x0 + 2 * i1, h2, z0 + 2 * i1, x1 - 2 * i1, h, z1 - 2 * i1, 12, 28, { uo, vo }); roofGB.top(x0 + 2 * i1, z0 + 2 * i1, x1 - 2 * i1, z1 - 2 * i1, h, 6);
-    crownGB.box(x0 + 2 * i1 - 0.05, h - 0.8, z0 + 2 * i1 - 0.05, x1 - 2 * i1 + 0.05, h - 0.3, z1 - 2 * i1 + 0.05, 1, 1);
-    if (h > 110) { antennas.push([x, h, z, 0, 1, h * 0.12, 1]); blinkPts.push(x, h + h * 0.12, z); }
+  if (bi !== undefined) {
+    towers.add(x, z, w, d, h, base, style);
+    addSignage(x, z, w, d, h, bi, bj);
   } else {
-    gb.box(x0, base, z0, x1, h, z1, 12, 28, { uo, vo }); roof(x0, z0, x1, z1, h);
-    if ((style === 'brick' || style === 'plaster') && rand() < 0.5) tanks.push([lerp(x0 + 3, x1 - 3, rand()), h, lerp(z0 + 3, z1 - 3, rand()), 0, 1]);
+    gb.box(x0, base, z0, x1, h, z1, 12, 28, { uo, vo });
+    roof(x0, z0, x1, z1, h);
   }
   addBox(x, z, w, d, h, bi, bj);
 }
@@ -483,6 +537,12 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
       if (rand() < 0.5) hydrants.push([cx + (nz ? rr(-24, 24) : nx * 29.2), 0.2, cz + (nx ? rr(-24, 24) : nz * 29.2), 0, 1]);
       if (rand() < 0.5) bins.push([cx + (nz ? rr(-24, 24) : nx * 28.6), 0.2, cz + (nx ? rr(-24, 24) : nz * 28.6), Math.atan2(nx, nz), 1]);
     }
+    // Landmark towers framing the west approach, with low waterfront terraces.
+    const landmark = {'2,8':151, '1,8':128, '3,9':124, '3,7':180, '2,7':202, '1,9':42, '2,9':48, '0,9':29, '0,8':61}[i + ',' + j];
+    if (landmark) {
+      building(cx,cz,44,42,landmark,'glass',i,j,[0,1,2,3]);
+      continue;
+    }
     if (r < 0.1) {
       parks.add(i + ',' + j);
       parkGB.topUV(cx - 25, cz - 25, cx + 25, cz + 25, 0.21, [[0, 0], [6, 0], [6, 6], [0, 6]]);
@@ -491,15 +551,15 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
       continue;
     }
     if (r < 0.3) {
-      const w = 28 + rand() * 14, d = 28 + rand() * 14, h = 45 + tall * 150 * rand() + 25 * rand();
+      const w = 28 + rand() * 14, d = 28 + rand() * 14, h = 64 + tall * 170 * rand() + 34 * rand();
       building(cx, cz, w, d, h, rand() < 0.65 ? 'glass' : 'office', i, j, h < 90 && rand() < 0.5 ? [0, 1, 2, 3] : null);
       continue;
     }
     for (let k = 0; k < 4; k++) {
       const ox = SX[k] * 13.5, oz = SZ[k] * 13.5;
       if (rand() < 0.1) { treeList.push([cx + ox, cz + oz, 1.2]); continue; }
-      const h = 9 + rand() * (16 + tall * 100);
-      const style = h < 26 ? (rand() < 0.5 ? 'brick' : 'plaster') : h < 60 ? pick(['office', 'brick', 'plaster']) : (rand() < 0.6 ? 'glass' : 'office');
+      const h = 14 + rand() ** 1.5 * (44 + tall * 127);
+      const style = h < 26 ? (rand() < 0.5 ? 'brick' : 'plaster') : h < 60 ? ['office','brick','plaster'][Math.floor(rand()*3)] : (rand() < 0.6 ? 'glass' : 'office');
       const w = 19 + rand() * 4.5, d = 19 + rand() * 4.5;
       building(cx + ox, cz + oz, w, d, h, style, i, j, h < 70 && rand() < 0.65 ? [SX[k] > 0 ? 0 : 1, SZ[k] > 0 ? 2 : 3] : null);
     }
@@ -534,6 +594,7 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
   roadGB.topUV(220, -600, 236, -388, 0.02, [[0, -388 / 16], [1, -388 / 16], [1, -600 / 16], [0, -600 / 16]]);
   roadGB.topUV(220, -2080, 236, BRIDGE.z1, 0.03, [[0, BRIDGE.z1 / 16], [1, BRIDGE.z1 / 16], [1, -2080 / 16], [0, -2080 / 16]]);
   roadGB.quad([100, 0.035, -1952], [360, 0.035, -1952], [360, 0.035, -1968], [100, 0.035, -1968], [0, 1, 0], [[0, 100 / 16], [0, 360 / 16], [1, 360 / 16], [1, 100 / 16]]);
+  towers.finish(); buildSignage();
   const mk = (gb, mat, cast) => gb.mesh(mat, cast);
   for (const k in facGB) mk(facGB[k], facMat[k], true);
   shopMat.forEach((m, i) => mk(shopGB[i], m, true));
@@ -542,8 +603,8 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
   mk(walkGB, new THREE.MeshStandardMaterial({ map: paveTex, roughness: 0.92 }), false);
   mk(plazaGB, new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.9 }), false);
   mk(parkGB, new THREE.MeshStandardMaterial({ map: parkTex, roughness: 1 }), false);
-  mk(roadGB, new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.82, metalness: 0.02 }), false);
-  mk(xGB, new THREE.MeshStandardMaterial({ map: xroadTex, roughness: 0.85 }), false);
+  mk(roadGB, new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.31, metalness: 0.25 }), false);
+  mk(xGB, new THREE.MeshStandardMaterial({ map: xroadTex, roughness: 0.36, metalness: 0.24 }), false);
   const zm = mk(zebraGB, new THREE.MeshStandardMaterial({ map: zebraTex, transparent: true, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2 }), false); zm.renderOrder = 1;
   // awnings, signs, rooftop clutter
   inst(new THREE.BoxGeometry(1, 0.12, 1.6).rotateX(0.25), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), awnings, { cast: true });
@@ -555,9 +616,9 @@ function building(x, z, w, d, h, style, bi, bj, shopSides) {
   const trunks = treeList.map(t => [t[0], t[3] ?? 0.2, t[1], rand() * PI, t[2] * 0.9, t[2], t[2] * 0.9]);
   for (const t of treeList) addPole(t[0], t[1]); for (const l of lampList) addPole(l[0], l[1]);
   inst(new THREE.CylinderGeometry(0.16, 0.26, 3.4, 6).translate(0, 1.7, 0), new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 1 }), trunks, { cast: true });
-  const leafGeo = new THREE.IcosahedronGeometry(1.7, 1); const leafMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true });
+  const leafGeo = new THREE.IcosahedronGeometry(1.7, 0); const leafMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true });
   for (const [ox, oy, oz, s] of [[0, 4.4, 0, 1.15], [0.9, 3.7, 0.4, 0.85], [-0.8, 3.9, -0.5, 0.9], [0.1, 5.3, -0.2, 0.75]]) {
-    inst(leafGeo, leafMat, treeList.map(t => { const k = t[2]; const g = 0.75 + rand() * 0.35; return [t[0] + ox * k, (t[3] ?? 0.2) + oy * k, t[1] + oz * k, rand() * 6, s * k * (0.9 + rand() * 0.25), s * k * (0.85 + rand() * 0.2), s * k * (0.9 + rand() * 0.25), new THREE.Color(0.2 * g + rand() * 0.08, 0.36 * g + rand() * 0.06, 0.16 * g).getHex()]; }), { cast: true });
+    inst(leafGeo, leafMat, treeList.map(t => { const k = t[2]; const g = 0.75 + rand() * 0.35; return [t[0] + ox * k, (t[3] ?? 0.2) + oy * k, t[1] + oz * k, rand() * 6, s * k * (0.9 + rand() * 0.25), s * k * (0.85 + rand() * 0.2), s * k * (0.9 + rand() * 0.25), new THREE.Color(0.59 * g + rand() * 0.19, 0.24 * g + rand() * 0.08, 0.43 * g).getHex()]; }), { cast: true });
   }
   // street lamps
   const lampGeo = new THREE.CylinderGeometry(0.08, 0.13, 7.5, 6).translate(0, 3.75, 0);
@@ -595,6 +656,7 @@ const TLM = {}; const TLC = { r: [0xff2a1a, 0x2a0806], y: [0xffb400, 0x2a1d04], 
 function tlState(ax) { const t = now % 18; if (ax === 'z') return t < 7 ? 'g' : t < 9 ? 'y' : 'r'; return t < 9 ? 'r' : t < 16 ? 'g' : 'y'; }
 function updateLights() { for (const ax of ['x', 'z']) { const s = tlState(ax); for (const c of ['r', 'y', 'g']) TLM[ax + c].color.setHex(TLC[c][s === c ? 0 : 1]); } }
 
+const viaduct = createViaduct({THREE,GB,inst,roadTex,smooth,addBox});
 // terrain, sea, port, airport
 let seaMesh = null, beacons = null;
 {
@@ -927,6 +989,7 @@ function carGeos(type) {
   carGeoCache[type] = out; return out;
 }
 function makeCarModel(type0, color) {
+  if (type0 === 'hero') return makeAfterglowCar(MAT.blob, dotTex);
   const isPol = type0 === 'police', isTaxi = type0 === 'taxi', type = isPol || isTaxi ? 'sedan' : type0;
   const p = CARP[type], G = carGeos(type);
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body); g.rotation.order = 'YXZ';
@@ -1148,6 +1211,7 @@ function animHuman(H, dt, s) {
 
 // ================= vehicles
 const SPECS = {
+  hero: { name: '夜隼 01', type: 'hero', color: 0x222936, acc: 26, max: 87, grip: 8.5, steer: 2.05, brake: 43 },
   vanta: { name: '烈焰 GT', type: 'sport', color: 0xe8420f, acc: 22, max: 76, grip: 7, steer: 1.9, brake: 38 },
   kaze: { name: '疾风 R', type: 'tuner', color: 0x1a6fd8, acc: 19, max: 70, grip: 9, steer: 2.2, brake: 36 },
   brute: { name: '野牛 V8', type: 'muscle', color: 0x1f1f24, acc: 25, max: 72, grip: 5.2, steer: 1.8, brake: 34 },
@@ -1176,13 +1240,51 @@ class Car {
     cars.push(this);
   }
   speed() { return Math.hypot(this.vel.x, this.vel.z); }
+  toggleFlight() {
+    if (this.flying) {
+      this.landing = !this.landing;
+      toast(this.landing ? '自动降落' : '悬停', this.landing ? '按空格取消降落' : 'Space 上升 · C 下降');
+    } else {
+      this.flying = true;
+      this.air = this.landing = false;
+      this.vy = 10;
+      this.pos.y += .22;
+      toast('飞行模式', 'Space 上升 · C 下降 · V 自动降落');
+    }
+  }
+  lift(dt, ground) {
+    const up = keys.Space, down = keys.KeyC;
+    if (up) this.landing = false;
+    const p = this.pos;
+    // Hold altitude when neither key is down. Leave a cushion over rooftops
+    // (players can only disembark at street level or on bridge decks).
+    let floor = Math.max(-.25, ground);
+    forNearBoxes(p.x,p.z,b => {
+      if (p.y >= b.h && p.x >= b.x0-3 && p.x <= b.x1+3 && p.z >= b.z0-3 && p.z <= b.z1+3)
+        floor = Math.max(floor, b.h+2.6);
+    });
+    const descend = down || this.landing;
+    const target = up ? 30 : descend ? -Math.min(29, 4+Math.max(0,p.y-floor)*1.7) : 0;
+    this.vy = lerp(this.vy,target,1-Math.exp(-dt*6));
+    p.y = clamp(p.y + this.vy*dt, floor, 480);
+    if (p.y >= 480 || p.y <= floor) this.vy = 0;
+    if (this.landing && p.y <= floor && ground < floor) {
+      this.landing = false;
+      toast('无法在这里降落', '请飞到街道或空地上方再按 V');
+    }
+    if (p.y <= floor && descend && !up && floor === ground) {
+      this.flying = this.landing = false;
+      this.gvy = 0;
+      toast('公路模式', 'F 下车 · V 起飞');
+    }
+  }
   physics(dt) {
     const s = this.spec, inp = this.inp;
     if (this.dead) { inp.t = 0; inp.s = 0; inp.hb = true; inp.n = false; }
     if (!this.air) {
       const vF0 = this.vel.x * Math.sin(this.yaw) + this.vel.z * Math.cos(this.yaw);
       const sp = Math.abs(vF0);
-      const target = inp.s * s.steer * Math.min(1, sp / 5) / (1 + sp / 50) * (vF0 < -0.5 ? -1 : 1) * (inp.hb ? 1.5 : 1);
+      const target = inp.s * s.steer * (this.flying ? .87 : Math.min(1, sp / 5)) / (1 + sp / 50) * (vF0 < -0.5 ? -1 : 1) * (inp.hb ? 1.5 : 1);
       this.yawRate += (target - this.yawRate) * Math.min(1, dt * 7);
       this.yaw += this.yawRate * dt;
       const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw), rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
@@ -1201,11 +1303,12 @@ class Car {
       vR *= Math.exp(-grip * dt);
       if (inp.hb && Math.abs(vR) > 2) vF += Math.abs(vR) * 0.25 * dt * Math.sign(vF);
       this.vF = vF; this.vR = vR; this.acc = a;
-      this.drifting = Math.abs(vR) > 3.5 && Math.abs(vF) > 10;
+      this.drifting = !this.flying && Math.abs(vR) > 3.5 && Math.abs(vF) > 10;
       this.vel.x = fx * vF + rx * vR; this.vel.z = fz * vF + rz * vR;
       this.pos.x += this.vel.x * dt; this.pos.z += this.vel.z * dt;
       const g = groundAt(this.pos.x, this.pos.z, this.pos.y);
-      if (g < this.pos.y - 0.45) { this.air = true; this.vy = this.gvy; this.airT = 0; }
+      if (this.flying) this.lift(dt,g);
+      else if (g < this.pos.y - 0.45) { this.air = true; this.vy = this.gvy; this.airT = 0; }
       else { this.gvy = clamp((g - this.pos.y) / Math.max(dt, 1e-3), -5, 40); this.pos.y = lerp(this.pos.y, g, g > this.pos.y + 0.25 ? 0.5 : 1); }
     } else {
       this.airT += dt; this.vy -= 24 * dt;
@@ -1225,7 +1328,7 @@ class Car {
     this.collideWorld();
   }
   collideWorld() {
-    const r = 2.1, p = this.pos;
+    const r = this.flying ? 3.75 : 2.1, p = this.pos;
     forNearBoxes(p.x, p.z, (b) => {
       if (p.y > b.h) return;
       const cx = clamp(p.x, b.x0, b.x1), cz = clamp(p.z, b.z0, b.z1);
@@ -1235,7 +1338,7 @@ class Car {
       else { dx /= d; dz /= d; }
       p.x += dx * (r - d); p.z += dz * (r - d);
       const vn = this.vel.x * dx + this.vel.z * dz;
-      if (vn < 0) { this.vel.x -= dx * vn * 1.35; this.vel.z -= dz * vn * 1.35; if (-vn > 7) { this.damage((-vn - 7) * 2.2); if (this === P.veh) { shake = Math.min(1, -vn / 30); noiseHit(0.3, 900, 0.5); } } this.yawRate *= 0.5; }
+      if (vn < 0) { this.vel.x -= dx * vn * 1.35; this.vel.z -= dz * vn * 1.35; if (-vn > 7) { this.damage((-vn - 7) * (this.flying ? .52 : 2.2)); if (this === P.veh) { shake = Math.min(1, -vn / 30); noiseHit(0.3, 900, 0.5); } } this.yawRate *= 0.5; }
     });
     if (p.y < 3) { // lamp posts, trees and traffic-light poles
       const s = Math.sin(this.yaw), c = Math.cos(this.yaw), hw = this.dims.W / 2 + 0.12, hl = this.dims.L / 2 + 0.12;
@@ -1252,6 +1355,7 @@ class Car {
     if (this.dead) return;
     this.dead = true; this.deadT = 0; this.hp = 0;
     for (const m of this.mesh.userData.paints) m.material = MAT.burnt;
+    this.flying = this.landing = false;
     this.vy = 9; this.air = true; this.yawRate = rr(-2, 2);
     explode(this.pos.clone().setY(this.pos.y + 1), 1);
     if (this === P.veh) { exitVehicle(true); hurtPlayer(45); }
@@ -1259,16 +1363,23 @@ class Car {
   }
   restore() {
     this.dead = false; this.sunk = false; this.hp = 100; this.nitro = 1;
-    const paint = new THREE.MeshPhysicalMaterial({ color: col(this.color), metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.1 }); paint._lin = true;
+    const paint = this.mesh.userData.heroPaint || new THREE.MeshPhysicalMaterial({
+      metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .06, envMapIntensity: 1.1
+    });
+    paint.color.copy(col(this.color)); paint._lin = true;
     for (const m of this.mesh.userData.paints) m.material = paint;
   }
   visual(dt) {
     const u = this.mesh.userData, dc = this.pos.distanceToSquared(camera.position);
-    this.mesh.visible = dc < 380 * 380;
+    this.mesh.visible = this === P.veh || dc < 260 * 260;
     if (!this.mesh.visible) return;
+    u.updateLights?.(this);
     this.mesh.position.copy(this.pos);
     let pt = 0, rl = 0;
-    if (this.air) pt = clamp(-this.vy * 0.025, -0.4, 0.5);
+    if (this.flying) {
+      pt = clamp(-this.vy*.005 - this.acc*.0012,-.19,.15);
+      rl = clamp(this.yawRate*.21,-.32,.32);
+    } else if (this.air) pt = clamp(-this.vy * 0.025, -0.4, 0.5);
     else {
       const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
       const hf = groundAt(this.pos.x + fx * 2, this.pos.z + fz * 2, this.pos.y), hb = groundAt(this.pos.x - fx * 2, this.pos.z - fz * 2, this.pos.y);
@@ -1277,6 +1388,7 @@ class Car {
     }
     this.pitch = lerp(this.pitch, pt, Math.min(1, dt * 10)); this.roll = lerp(this.roll, rl, Math.min(1, dt * 6));
     this.mesh.rotation.set(this.pitch, this.yaw, this.roll);
+    if (this.flying) this.mesh.position.y += Math.sin(now*2.1)*.045;
     this.wheelRot += this.vF * dt / 0.36;
     for (const w of u.wheels) w.rotation.x = this.wheelRot;
     for (const f of u.front) f.rotation.y = this.inp.s * 0.42;
@@ -1695,13 +1807,13 @@ let race = null, best = null;
 try { best = parseFloat(localStorage.getItem('neonrun_best')) || null; } catch (e) {}
 function updateRace(dt) {
   raceMarker.visible = !race; raceMarker.material.opacity = 0.22 + Math.sin(now * 3) * 0.08;
-  if (!race) { if (P.mode === 'car' && P.veh.pos.distanceTo(raceStart) < 6) { race = { i: 0, t: 0 }; toast('街头竞速', '跟着蓝色光环跑完 10 个检查点'); noiseHit(0.4, 1500, 0.3); } return; }
+  if (!race) { if (P.mode === 'car' && !P.veh.flying && P.veh.pos.distanceTo(raceStart) < 6) { race = { i: 0, t: 0 }; toast('街头竞速', '跟着蓝色光环跑完 10 个检查点'); noiseHit(0.4, 1500, 0.3); } return; }
   race.t += dt;
-  if (P.mode !== 'car') { race = null; toast('比赛中止', '你下车了'); ring.visible = beam.visible = false; return; }
+  if (P.mode !== 'car' || P.veh.flying) { race = null; toast('比赛中止', '请在地面驾驶'); ring.visible = beam.visible = false; return; }
   const [x, z] = RACE[race.i];
   ring.visible = beam.visible = true; ring.position.set(x, 8, z); beam.position.set(x, 100, z);
   const nx = RACE[Math.min(race.i + 1, RACE.length - 1)]; ring.rotation.y = Math.atan2(nx[0] - x, nx[1] - z);
-  if (Math.hypot(P.veh.pos.x - x, P.veh.pos.z - z) < 10) {
+  if (P.veh.pos.y < 5 && Math.hypot(P.veh.pos.x - x, P.veh.pos.z - z) < 10) {
     race.i++; noiseHit(0.15, 3000, 0.3);
     if (race.i >= RACE.length) {
       const t = race.t, nb = !best || t < best; if (nb) { best = t; try { localStorage.setItem('neonrun_best', String(t)); } catch (e) {} }
@@ -1709,6 +1821,50 @@ function updateRace(dt) {
       race = null; ring.visible = beam.visible = false;
     }
   }
+}
+
+// Aerial time trial down the west avenue, then out over the harbour.
+const skyRoute = [
+  [-228,83,340], [-228,83,120], [-228,103,-100], [-228,86,-340],
+  [-190,64,-566], [30,81,-710], [228,105,-795], [228,130,-1100]
+].map(p => new V3(...p));
+let skyRun = null, skyBest = null;
+try { skyBest = Number(localStorage.getItem('afterglow_sky')) || null; } catch {}
+const skyGate = new THREE.Group();
+for (const [tube,opacity] of [[.24,1],[.96,.22]]) {
+  const hoop = new THREE.Mesh(new THREE.TorusGeometry(11,tube,8,64),
+    new THREE.MeshBasicMaterial({color:0x40ffed,transparent:true,opacity,depthWrite:false,
+      blending:THREE.AdditiveBlending,toneMapped:false}));
+  skyGate.add(hoop);
+}
+skyGate.visible = false;
+scene.add(skyGate);
+function updateSkyRun(dt) {
+  if (!skyRun) return;
+  if (P.veh !== hero || !hero.flying) {
+    skyRun = null; skyGate.visible = false;
+    toast('挑战中止','驾驶夜隼飞车按 G 重新挑战');
+    return;
+  }
+  skyRun.time += dt;
+  if (hero.pos.distanceTo(skyRoute[skyRun.i]) <= 12) {
+    blip(820,.13);
+    if (++skyRun.i === skyRoute.length) {
+      const t = skyRun.time;
+      const record = !skyBest || t < skyBest;
+      if (record) {
+        skyBest = t;
+        try { localStorage.setItem('afterglow_sky', String(t)); } catch {}
+      }
+      addMoney(3000);
+      toast(record ? '航线新纪录' : '穿越成功',t.toFixed(2)+' 秒　+$3,000');
+      skyRun = null; skyGate.visible = false;
+      return;
+    }
+  }
+  skyGate.visible = true;
+  skyGate.position.copy(skyRoute[skyRun.i]);
+  skyGate.lookAt(hero.pos);
 }
 
 // ================= player
@@ -1783,6 +1939,7 @@ function exitVehicle(forced) {
     v.role = 'parked'; v.inp = { t: 0, s: 0, hb: true, n: false };
     const lx = Math.cos(v.yaw), lz = -Math.sin(v.yaw);
     P.pos.set(v.pos.x + lx * 2.6, v.pos.y + 0.2, v.pos.z + lz * 2.6);
+    P.chute = v.pos.y - groundAt(v.pos.x,v.pos.z,v.pos.y) > 15;
     if (forced) { P.vy = 6; P.vx = v.vel.x * 0.3 + lx * 4; P.vz = v.vel.z * 0.3 + lz * 4; } else { P.vy = 0; P.vx = P.vz = 0; }
     P.yaw = v.yaw;
   }
@@ -1832,7 +1989,7 @@ class Ped {
   knock(v) { if (this.state === 'dead') return; if (dlg && dlg.npc === this) closeTalk(); this.state = 'knock'; this.vel.copy(v).setY(5 + v.length() * 0.15); this.hp -= v.length() * 7; this.willDie = this.hp <= 0; this.knockT = 0; }
   update(dt) {
     const toP = P.pos.clone().sub(this.pos), dP = toP.length();
-    const visible = this.pos.distanceToSquared(camera.position) < 200 * 200; this.h.visible = visible;
+    const visible = this.pos.distanceToSquared(camera.position) < 128 * 128; this.h.visible = visible;
     let moveSpd = 0; const anim = { speed: 0 };
     const goTo = (x, z, spd) => { const dx = x - this.pos.x, dz = z - this.pos.z, d = Math.hypot(dx, dz); if (d < 0.3) return true;
       this.yaw += angDiff(this.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * 8); const s = Math.min(spd, d / dt); this.pos.x += Math.sin(this.yaw) * s * dt; this.pos.z += Math.cos(this.yaw) * s * dt; moveSpd = s; return false; };
@@ -2161,7 +2318,7 @@ function updateFoot(dt) {
     if (d < 0.4 && d > 1e-4) { P.pos.x += ddx / d * (0.4 - d); P.pos.z += ddz / d * (0.4 - d); }
     else if (d <= 1e-4) { P.pos.y = b.h; P.vy = 0; P.onG = true; }
   });
-  if (P.pos.y < 3) forPoles(P.pos.x, P.pos.z, (px, pz, r) => { const ddx = P.pos.x - px, ddz = P.pos.z - pz, d = Math.hypot(ddx, ddz), R = r + 0.38; if (d < R && d > 1e-4) { P.pos.x += ddx / d * (R - d); P.pos.z += ddz / d * (R - d); } });
+  if (P.pos.y < 3) forPoles(P.pos.x, P.pos.z, ([px, pz]) => { const ddx = P.pos.x - px, ddz = P.pos.z - pz, d = Math.hypot(ddx, ddz), R = .54; if (d < R && d > 1e-4) { P.pos.x += ddx / d * (R - d); P.pos.z += ddz / d * (R - d); } });
   bridgeClamp(P.pos, null, 0.45);
   for (const c of cars) {
     const ddx = P.pos.x - c.pos.x, ddz = P.pos.z - c.pos.z, d = Math.hypot(ddx, ddz);
@@ -2192,7 +2349,7 @@ function carInput(c) {
   const k = keys;
   c.inp.t = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
   c.inp.s = (k.KeyA || k.ArrowLeft ? 1 : 0) - (k.KeyD || k.ArrowRight ? 1 : 0);
-  c.inp.hb = !!k.Space; c.inp.n = !!(k.ShiftLeft || k.ShiftRight);
+  c.inp.hb = !c.flying && !!k.Space; c.inp.n = !!(k.ShiftLeft || k.ShiftRight);
 }
 function collideCars() {
   for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) {
@@ -2277,6 +2434,10 @@ function managePeds(dt) {
 }
 
 // ================= spawn content
+const hero = new Car('hero', -228, 520, PI, 'parked');
+hero.pos.y = 83;
+hero.flying = true;
+hero.isFixed = true;
 {
   const px = blockC(PLAZA[0]), pz = blockC(PLAZA[1]);
   for (const [k, ox] of [['vanta', -18], ['kaze', -6], ['brute', 6], ['strata', 18]]) { const c = new Car(k, px + ox, pz + 16, PI, 'parked'); c.isFixed = true; }
@@ -2318,9 +2479,17 @@ addEventListener('keydown', (e) => {
   keys[e.code] = true;
   if (!started || e.repeat) return;
   if (dlg) { const n = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3, Numpad5: 4 }[e.code]; if (n !== undefined) choose(n); else if (e.code === 'Escape' || e.code === 'KeyE') closeTalk(); else if (e.code === 'Space' || e.code === 'Enter') { if (dlg.shown < dlg.full.length) dlg.shown = dlg.full.length; } return; }
+  if (e.code === 'KeyV' && P.veh === hero) hero.toggleFlight();
+  if (e.code === 'KeyT') { launchHero(); toast('夜隼就绪', '已返回港湾上空'); }
+  if (e.code === 'KeyG' && P.veh === hero && !race) {
+    if (skyRun) { skyRun = null; skyGate.visible = false; }
+    else { launchHero(); skyRun = { i:0, time:0 }; }
+  }
+  if (e.code === 'KeyF' && P.veh?.flying) { toast('先降落再下车', '按 V 自动降落'); return; }
   if (e.code === 'KeyF') { if (P.veh) exitVehicle(false); else enterNearest(); }
   if (e.code === 'KeyE' && P.mode === 'foot') { const n = nearestTalker(); if (n) openTalk(n); }
   if (P.mode === 'foot') { const w = { Digit0: 0, Backquote: 0, Digit1: 1, Digit2: 2, Digit3: 3 }[e.code]; if (w !== undefined) setWeapon(w); if (e.code === 'KeyR') startReload(); }
+  if (e.code === 'KeyJ') $('hud').classList.toggle('on');
   if (e.code === 'KeyH') showKeys = !showKeys;
   if (e.code === 'KeyM') { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.45; toast(muted ? '已静音' : '声音开启', ''); }
   if (e.code === 'KeyI') { invertPitch = !invertPitch; toast(invertPitch ? '俯仰已反转' : '俯仰正常', invertPitch ? '↓ / 鼠标下移 = 抬头' : '↑ / 鼠标上移 = 抬头'); }
@@ -2348,24 +2517,30 @@ const mapCv = $('map'), mctx = mapCv.getContext('2d');
 const mapBg = document.createElement('canvas'); mapBg.width = mapBg.height = 2400;
 {
   const g = mapBg.getContext('2d'), s = 0.5, o = 1200;
-  g.fillStyle = '#1b2219'; g.fillRect(0, 0, 2400, 2400);
+  g.fillStyle = '#101c2d'; g.fillRect(0, 0, 2400, 2400);
   g.fillStyle = '#16384c'; g.fillRect(0, 0, 2400, o - 600 * s);
   g.fillStyle = '#2a3a22'; g.beginPath(); g.ellipse(o + ISLAND.x * s, o + ISLAND.z * s, 300 * s, 300 / 1.1 * s, 0, 0, PI * 2); g.fill();
-  g.fillStyle = '#4a4a52'; g.fillRect(o + (BRIDGE.x - 10) * s, o + BRIDGE.z1 * s, 20 * s, (BRIDGE.z0 - BRIDGE.z1) * s); g.fillRect(o + 220 * s, o - 600 * s, 16 * s, 212 * s);
+  g.fillStyle = '#67859c'; g.fillRect(o + (BRIDGE.x - 10) * s, o + BRIDGE.z1 * s, 20 * s, (BRIDGE.z0 - BRIDGE.z1) * s); g.fillRect(o + 220 * s, o - 600 * s, 16 * s, 212 * s);
   g.fillRect(o + 220 * s, o - 2080 * s, 16 * s, 380 * s); g.fillRect(o + 100 * s, o - 1968 * s, 260 * s, 16 * s);
   g.fillStyle = '#3a3a40'; g.fillRect(o + PIER.x0 * s, o + PIER.z0 * s, (PIER.x1 - PIER.x0) * s, (PIER.z1 - PIER.z0) * s); g.fillRect(o - 380 * s, o - 600 * s, 760 * s, 212 * s);
-  g.fillStyle = '#4a4a52'; g.fillRect(o - 392 * s, o - 392 * s, 784 * s, 784 * s);
+  g.fillStyle = '#67859c'; g.fillRect(o - 392 * s, o - 392 * s, 784 * s, 784 * s);
   g.fillStyle = '#2c2a3a';
   for (let i = 0; i < NB; i++) for (let j = 0; j < NB; j++) g.fillRect(o + (blockC(i) - 30) * s, o + (blockC(j) - 30) * s, 60 * s, 60 * s);
   g.fillStyle = '#2f5a2a'; for (const k of parks) { const [i, j] = k.split(',').map(Number); g.fillRect(o + (blockC(i) - 25) * s, o + (blockC(j) - 25) * s, 50 * s, 50 * s); }
-  g.fillStyle = '#6a6488'; for (const b of allBoxes) g.fillRect(o + b.x0 * s, o + b.z0 * s, (b.x1 - b.x0) * s, (b.z1 - b.z0) * s);
+  g.fillStyle = '#425570'; for (const b of allBoxes) g.fillRect(o + b.x0 * s, o + b.z0 * s, (b.x1 - b.x0) * s, (b.z1 - b.z0) * s);
   g.fillStyle = '#8a8aa0'; g.fillRect(o + (RUNWAY.x - 25) * s, o + RUNWAY.z0 * s, 50 * s, (RUNWAY.z1 - RUNWAY.z0) * s);
+  g.beginPath();
+  for (let s=0; s<=viaduct.length; s+=6) {
+    const [x,,z] = viaduct.point(s);
+    g.lineTo(o+x*.5,o+z*.5);
+  }
+  g.strokeStyle = '#428699'; g.lineWidth = 8; g.stroke();
   g.fillStyle = '#ff3d8b'; g.fillRect(o + (blockC(PLAZA[0]) - 30) * s, o + (blockC(PLAZA[1]) - 30) * s, 60 * s, 60 * s);
 }
 function drawMap() {
   const W = mapCv.width, c = mctx, pp = playerPos();
   const heading = P.mode === 'jet' ? (() => { const [f] = P.veh.axes(); return Math.atan2(f.x, f.z); })() : P.mode === 'heli' ? P.veh.yaw : camYaw;
-  const sc = P.mode === 'jet' ? 0.45 : P.mode === 'heli' ? 0.8 : 1.4;
+  const sc = P.veh?.flying ? .78 : P.mode === 'jet' ? 0.45 : P.mode === 'heli' ? 0.8 : 1.4;
   c.save(); c.clearRect(0, 0, W, W); c.beginPath(); c.arc(W / 2, W / 2, W / 2, 0, PI * 2); c.clip();
   c.translate(W / 2, W / 2); c.rotate(heading + PI); c.scale(sc, sc); c.translate(-(1200 + pp.x * 0.5), -(1200 + pp.z * 0.5));
   c.drawImage(mapBg, 0, 0);
@@ -2376,7 +2551,13 @@ function drawMap() {
   for (const h of helis) if (h !== P.veh && !h.dead) dot(h.pos.x, h.pos.z, h.ai ? (Math.floor(now * 4) % 2 ? '#ff3040' : '#3070ff') : '#ffc83d', 8);
   for (const d of drones) if (!d.dead) dot(d.pos.x, d.pos.z, '#ff2a4a', 7);
   for (const pk of pickups) if (pk.active && (pk.type !== 'rifle' || flags.rifleKnown)) dot(pk.x, pk.z, pk.type === 'health' ? '#40ff80' : pk.type === 'ammo' ? '#ffb040' : '#ffe060', 6);
-  if (race) { const [x, z] = RACE[race.i]; dot(x, z, '#2ee6ff', 10); } else dot(raceStart.x, raceStart.z, '#ffc83d', 9);
+  if (skyRun) {
+    const target = skyRoute[skyRun.i];
+    c.beginPath(); c.moveTo(1200+pp.x*.5,1200+pp.z*.5);
+    for (let i=skyRun.i; i<skyRoute.length; i++) c.lineTo(1200+skyRoute[i].x*.5,1200+skyRoute[i].z*.5);
+    c.strokeStyle = '#64faff'; c.lineWidth = 4/sc; c.stroke();
+    dot(target.x,target.z,'#64faff',12);
+  } else if (race) { const [x, z] = RACE[race.i]; dot(x, z, '#2ee6ff', 10); } else dot(raceStart.x, raceStart.z, '#ffc83d', 9);
   c.restore();
   c.fillStyle = '#fff'; c.beginPath(); c.moveTo(W / 2, W / 2 - 14); c.lineTo(W / 2 - 9, W / 2 + 10); c.lineTo(W / 2 + 9, W / 2 + 10); c.fill();
 }
@@ -2396,15 +2577,28 @@ function updateHUD(dt) {
   hurtA = Math.max(0, hurtA - dt * 0.8); $('hurt').style.opacity = Math.max(hurtA, P.hp < 30 ? 0.35 + Math.sin(now * 5) * 0.1 : 0);
   if (hitmT > 0) { hitmT -= dt; if (hitmT <= 0) $('hitm').style.opacity = 0; }
   const stars = Math.ceil(wanted - 0.01);
+  $('stars').style.visibility = stars ? 'visible' : 'hidden';
   [...$('stars').children].forEach((s, i) => s.className = i < stars ? 'on' : '');
   $('hp').firstChild.style.width = clamp(P.hp, 0, 100) + '%';
   $('money').textContent = '$' + P.money.toLocaleString();
-  $('keys').textContent = KEYS[P.mode === 'jet' ? (P.veh.T.guns ? 'jet' : 'jetU') : P.mode === 'heli' ? (P.veh.T.armed ? 'heli' : 'heliU') : P.mode]; $('keys').style.display = showKeys && !dlg ? '' : 'none';
+  $('keys').textContent = P.veh === hero ? (hero.flying
+    ? 'WASD 驾驶 · Space 上升 · C 下降 · Shift 氮气 · V 降落 · T 重置 · H 隐藏'
+    : 'WASD 驾驶 · Space 手刹 · Shift 氮气 · V 起飞 · F 下车 · T 重置') : KEYS[P.mode === 'jet' ? (P.veh.T.guns ? 'jet' : 'jetU') : P.mode === 'heli' ? (P.veh.T.armed ? 'heli' : 'heliU') : P.mode]; $('keys').style.display = showKeys && !dlg ? '' : 'none';
   $('tl').innerHTML = `<div><b>街头竞速</b> ${race ? `检查点 ${race.i}/${RACE.length}` : '开车驶入黄色光柱'}${best ? ` · 最佳 ${best.toFixed(1)}s` : ''}</div>`
     + `<div><b>空战训练</b> 击落靶机 ${dronesDown}/12</div>`
     + `<div><b>漂移</b> ${driftPts > 0 ? '+$' + Math.round(driftPts) : '拉手刹甩尾赚钱'}</div>`
     + (flags.intro ? `<div><b>提示</b> 走到人旁边按 E 可以聊天</div>` : '');
-  $('race').style.display = race ? 'block' : 'none'; if (race) $('race').textContent = race.t.toFixed(2);
+  if (P.veh === hero && !race) {
+    const label = hero.landing ? '自动降落' : hero.flying ? '自由飞行' : '公路驾驶';
+    if (skyRun) {
+      const target = skyRoute[skyRun.i], dy = Math.round(target.y - hero.pos.y);
+      $('tl').innerHTML = `<div><b>穿越港湾　${skyRun.i+1} / ${skyRoute.length}</b>　G 取消</div>
+        <div>距离 ${Math.round(target.distanceTo(hero.pos))} m　${Math.abs(dy)<6?'高度合适':(dy>0?'↑ 上升 ':'↓ 下降 ')+Math.abs(dy)+' m'}</div>`;
+    } else {
+      $('tl').innerHTML = `<div><b>港湾市　/　${label}</b></div><div>G　挑战空中航线${skyBest?' · '+skyBest.toFixed(2)+'s':''}</div>`;
+    }
+  }
+  $('race').style.display = race || skyRun ? 'block' : 'none'; if (race || skyRun) $('race').textContent = (skyRun ? skyRun.time : race.t).toFixed(2);
   let hint = '';
   if (dlg) hint = '';
   else if (P.mode === 'foot') {
@@ -2430,7 +2624,7 @@ function updateHUD(dt) {
     gauge.style.display = ''; const v = P.veh;
     $('spd').textContent = Math.round(Math.abs(v.vF) * 3.6); $('unit').textContent = 'km/h';
     const gear = v.vF < -0.5 ? 'R' : Math.min(6, 1 + Math.floor(Math.abs(v.vF) / (v.spec.max / 6)));
-    $('sub').textContent = `${v.spec.name}  ${gear} 挡  车况 ${Math.round(v.hp)}%`; $('bar').style.width = v.nitro * 100 + '%';
+    $('sub').textContent = `${v.spec.name}　${v.flying ? Math.round(v.pos.y)+' M' : gear+' 挡'}　车况 ${Math.round(v.hp)}%`; $('bar').style.width = v.nitro * 100 + '%';
   } else if (P.mode === 'heli') {
     gauge.style.display = ''; const h = P.veh;
     $('spd').textContent = Math.round(Math.hypot(h.vel.x, h.vel.z) * 3.6); $('unit').textContent = 'km/h';
@@ -2480,12 +2674,20 @@ function updateCamera(dt) {
     camOffT -= dt; if (camOffT <= 0) camOff *= Math.max(0, 1 - dt * 3);
     const velHead = v.speed() > 3 ? Math.atan2(v.vel.x, v.vel.z) : v.yaw, baseHead = v.vF < -1 ? v.yaw : velHead;
     camHead += angDiff(camHead, v.yaw + angDiff(v.yaw, baseHead) * 0.5) * Math.min(1, dt * 4);
-    const h = camHead + camOff, sp = v.speed(), d = 7.2 + sp * 0.04;
+    const h = camHead + camOff, sp = v.speed();
+    const d = v === hero ? 6.6 + sp*.018 : 7.2 + sp * 0.04;
     want.set(v.pos.x - Math.sin(h) * d, v.pos.y + 2.5 + sp * 0.006, v.pos.z - Math.cos(h) * d);
     look.set(v.pos.x + Math.sin(h) * 3, v.pos.y + 1.2, v.pos.z + Math.cos(h) * 3);
+    if (v === hero) {
+      want.y = v.pos.y + (v.flying ? 2.43 : 2.42) + sp*.008;
+      look.y = v.pos.y + (v.flying ? 1.04 + v.vy*.03 : 1.18);
+      // Compensate spring lag so the car stays framed during vertical motion.
+      const lead = v.flying ? v.vy : 0;
+      camPos.y += lead*dt; camLook.y += lead*dt;
+    }
     camPos.lerp(want, 1 - Math.exp(-dt * 10)); camLook.lerp(look, 1 - Math.exp(-dt * 14));
     const dir = camPos.clone().sub(look), L = dir.length(); dir.normalize(); const wh = wallHit(look, dir, L); if (wh < L) camPos.copy(look).addScaledVector(dir, Math.max(1, wh - 0.3));
-    wantFov = 62 + sp * 0.32 + (v.boosting ? 12 : 0); camYaw = h; camPitch = 0.18;
+    wantFov = v === hero ? 53 + Math.min(17,sp*.24) + (v.boosting ? 7 : 0) : 62 + sp * 0.32 + (v.boosting ? 12 : 0); camYaw = h; camPitch = 0.18;
   } else if (P.mode === 'heli') {
     const h = P.veh; camHP = clamp(camHP + mdy * 0.0022 * (invertPitch ? -1 : 1), -0.45, 1.1);
     const piv = h.pos.clone().setY(h.pos.y + 2.4), back = new V3(-Math.sin(h.yaw) * Math.cos(camHP), Math.sin(camHP), -Math.cos(h.yaw) * Math.cos(camHP));
@@ -2516,11 +2718,13 @@ function updateAudio(dt) {
   if (P.mode === 'car') {
     const v = P.veh, seg = v.spec.max / 6, sp = Math.abs(v.vF);
     const g = Math.min(5, Math.floor(sp / seg)), rpm = clamp((sp - g * seg) / seg, 0, 1) * 0.7 + 0.3 * (v.inp.t !== 0 ? 1 : 0.6);
-    const f = 45 + rpm * 110 + (v.air ? 40 : 0);
+    const f = v.flying ? 68 + sp*1.3 + Math.abs(v.vy) : 45 + rpm * 110 + (v.air ? 40 : 0);
     engOsc.frequency.setTargetAtTime(f, T, 0.05); engOsc2.frequency.setTargetAtTime(f * 0.5, T, 0.05);
     engFilt.frequency.setTargetAtTime(400 + rpm * 1600 + (v.boosting ? 1200 : 0), T, 0.05);
     engGain.gain.setTargetAtTime(muted ? 0 : 0.11 + Math.abs(v.inp.t) * 0.06, T, 0.1);
-    jetGain.gain.setTargetAtTime(muted ? 0 : (v.drifting && !v.air ? 0.12 : 0), T, 0.08); jetFilt.frequency.setTargetAtTime(v.drifting ? 1800 : 500, T, 0.1);
+    const wind = v.flying ? .035 + sp*.0015 : v.drifting && !v.air ? .12 : 0;
+    jetGain.gain.setTargetAtTime(muted ? 0 : wind, T, .08);
+    jetFilt.frequency.setTargetAtTime(v.flying ? 340+sp*9 : v.drifting ? 1800 : 500, T, .1);
   } else if (P.mode === 'jet') {
     const j = P.veh;
     engGain.gain.setTargetAtTime(muted ? 0 : 0.03 + j.throttle * 0.03, T, 0.2); engOsc.frequency.setTargetAtTime(60 + j.throttle * 80, T, 0.2); engOsc2.frequency.setTargetAtTime(30 + j.throttle * 40, T, 0.2);
@@ -2569,19 +2773,19 @@ function step(dt) {
   if (started) managePeds(dt);
   if (P.mode === 'car') {
     const v = P.veh;
-    if (v.boosting) for (const s of [-1, 1]) { const ex = v.pos.x - Math.sin(v.yaw) * 2.4 + Math.cos(v.yaw) * s * 0.5, ez = v.pos.z - Math.cos(v.yaw) * 2.4 - Math.sin(v.yaw) * s * 0.5; fire.emit(ex, v.pos.y + 0.45, ez, -Math.sin(v.yaw) * 8 + v.vel.x * 0.6, 0.5, -Math.cos(v.yaw) * 8 + v.vel.z * 0.6, 0.18, 1.2, 0.4, 0.4, 0.6, 1, 1); }
+    if (v.boosting) for (const s of [-1, 1]) { const exhaust = v === hero ? .318 : .5, ex = v.pos.x - Math.sin(v.yaw) * 2.4 + Math.cos(v.yaw) * s * exhaust, ez = v.pos.z - Math.cos(v.yaw) * 2.4 - Math.sin(v.yaw) * s * exhaust; fire.emit(ex, v.pos.y + 0.443, ez, -Math.sin(v.yaw) * 8 + v.vel.x * 0.6, 0.5, -Math.cos(v.yaw) * 8 + v.vel.z * 0.6, 0.18, 1.2, 0.4, 0.4, 0.6, 1, 1); }
     if (v.drifting && !v.air) { for (const s of [-1, 1]) { const ex = v.pos.x - Math.sin(v.yaw) * 1.6 + Math.cos(v.yaw) * s * 0.9, ez = v.pos.z - Math.cos(v.yaw) * 1.6 - Math.sin(v.yaw) * s * 0.9; smoke.emit(ex, v.pos.y + 0.4, ez, rr(-1, 1), rr(0.5, 2), rr(-1, 1), 1.6, 1.5, 6, 0.75, 0.75, 0.78, 0.45); }
       driftPts += Math.abs(v.vR) * Math.abs(v.vF) * dt * 0.6; driftIdle = 0; }
     else { driftIdle += dt; if (driftIdle > 1.2 && driftPts > 0) { if (driftPts > 60) { toast('漂移', `+$${Math.round(driftPts)}`); addMoney(Math.round(driftPts)); } driftPts = 0; } }
-    headLight.intensity = 2.5; headLight.position.set(v.pos.x + Math.sin(v.yaw) * 2.4, v.pos.y + 1, v.pos.z + Math.cos(v.yaw) * 2.4);
-    headLight.target.position.set(v.pos.x + Math.sin(v.yaw) * 25, 0, v.pos.z + Math.cos(v.yaw) * 25);
+    headLight.intensity = v.flying ? 0 : 2.5; headLight.position.set(v.pos.x + Math.sin(v.yaw) * 2.4, v.pos.y + 1, v.pos.z + Math.cos(v.yaw) * 2.4);
+    headLight.target.position.set(v.pos.x + Math.sin(v.yaw) * 25, v.pos.y, v.pos.z + Math.cos(v.yaw) * 25);
   } else { headLight.intensity = 0; driftPts = 0; }
   for (const d of drones) if (!d.dead) { d.ph += dt; d.pos.set(d.base.x + Math.sin(d.ph * 0.3) * 30, d.base.y + Math.sin(d.ph) * 4, d.base.z + Math.cos(d.ph * 0.3) * 30); d.mesh.position.copy(d.pos); d.mesh.rotation.y += dt; }
   updateProjectiles(dt);
   for (const t of tracers) if (t.t > 0) { t.t -= dt; if (t.t <= 0) t.m.visible = false; }
   for (const f of mfs) if (f.t > 0) { f.t -= dt; if (f.t <= 0) f.s.visible = false; }
   mflash.intensity = Math.max(0, mflash.intensity - dt * 80);
-  if (started) { updateRace(dt); updateWanted(dt); updatePickups(dt); }
+  if (started) { updateSkyRun(dt); updateRace(dt); updateWanted(dt); updatePickups(dt); }
   fire.update(dt, 2, 1.5); smoke.update(dt, 1.2, 0.9); puff.update(dt, -3, 2);
   flash.intensity = Math.max(0, flash.intensity - dt * 20);
   if (P.hp < 100 && now - lastCrime > 12) P.hp = Math.min(100, P.hp + dt * 1.5);
@@ -2595,16 +2799,28 @@ function step(dt) {
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = (t - last) / 1000, dt = Math.min(0.05, Math.max(0, raw)); last = t; now += dt;
-  if (started && raw < 1) { fpsAcc += raw; fpsN++; if (fpsAcc > 2) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; if (fps < 32) lowT++; else lowT = 0; if (lowT >= 2 && quality > 0) { quality--; lowT = 0;
-    if (quality === 1) { pixelRatio = 1; renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight); sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
-    else { sun.castShadow = false; pixelRatio = 0.8; renderer.setPixelRatio(0.8); renderer.setSize(innerWidth, innerHeight); }
+  if (started && raw > 0) { fpsAcc += raw; fpsN++; if (fpsAcc > 2) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; if (fps < 32) lowT++; else lowT = 0; if (lowT >= 2 && quality > 0) { quality--; lowT = 0;
+    if (quality === 1) { pixelRatio = Math.min(1,pixelRatio); renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+    else { sun.castShadow = false; pixelRatio *= .78; renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); }
     toast('已降低画质', '保持流畅'); } } }
   step(dt);
   if (started) { updateCamera(dt); updateHUD(dt); updateAudio(dt); }
-  else { introA += dt * 0.04; camera.position.set(250 + Math.sin(introA) * 160, 55, 20 + Math.cos(introA) * 160); camera.lookAt(60, 45, -60); }
-  const tp = started ? playerPos() : new V3(200, 0, 0);
+  else {
+    introA += dt * .15;
+    const p = hero.pos;
+    camera.fov = 54; camera.updateProjectionMatrix();
+    camera.position.set(p.x - 2.25 + Math.sin(introA)*.35, p.y + 2.38, p.z + 6.55);
+    camera.lookAt(p.x - 1.48, p.y + 1.58, p.z);
+    hero.visual(0);
+    for (const d of drones) d.mesh.visible = false;
+  }
+  const tp = started ? playerPos() : hero.pos;
   sun.position.copy(tp).addScaledVector(sunDir, 500); sun.target.position.copy(tp);
   fire.mat.uniforms.uScale.value = smoke.mat.uniforms.uScale.value = puff.mat.uniforms.uScale.value = renderer.domElement.height * 0.5 / Math.tan(camera.fov * PI / 360);
+  sky.position.copy(camera.position);
+  scatter.position.copy(camera.position).addScaledVector(sunDir, 1000);
+  const intensity = smooth(15, 360, wallHit(camera.position, sunDir, 500));
+  scatter.material.opacity = started ? lerp(scatter.material.opacity, intensity, Math.min(1,dt*9)) : intensity;
   renderer.render(scene, camera);
 }
 function start(data) {
@@ -2619,13 +2835,43 @@ window.claude?.hot?.snapshot?.(() => ({ money: P.money, pos: [P.pos.x, P.pos.y, 
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? null);
 linearize(scene); if (!MAT.burnt._lin) { MAT.burnt.color.convertSRGBToLinear(); MAT.burnt._lin = true; }
 $('load').remove();
-$('go').addEventListener('click', () => {
+// Restart just the test flight, preserving earnings, inventory and wanted level.
+function launchHero() {
+  if (P.veh && P.veh !== hero) exitVehicle(false);
+  if (hero.dead) hero.restore();
+  hero.pos.set(hero.home.x, 83, hero.home.z);
+  hero.vel.set(0,0,0);
+  Object.assign(hero, { role:'player', yaw:PI, yawRate:0, vy:0, gvy:0, vF:0, vR:0,
+    pitch:0, roll:0, acc:0, air:false, flying:true, landing:false, boosting:false,
+    drifting:false, hp:100, nitro:1, deadT:0 });
+  Object.assign(P, { mode:'car', veh:hero, lastCar:hero, chute:false, reload:0 });
+  P.h.visible = false;
+  camHead = camYaw = PI;
+  camOff = camOffT = 0;
+  camPos.copy(hero.pos).add(new V3(0,2.43,6.6));
+  camLook.copy(hero.pos).add(new V3(0,1.04,-3));
+  fov = 53;
+  skyRun = race = null;
+  ring.visible = beam.visible = skyGate.visible = false;
+  driftPts = driftIdle = 0;
+}
+function play(fly) {
+  if (started) return;
+  for (const d of drones) d.mesh.visible = !d.dead;
   started = true; $('intro').style.display = 'none'; $('hud').classList.add('on');
-  initAudio(); camPos.set(P.pos.x, 3, P.pos.z + 6);
-  try { const p = renderer.domElement.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
-  toast('欢迎来到港湾市', '身上有把手枪，按 1 拿出来。走到人旁边按 E 聊天');
+  initAudio();
+  if (fly) launchHero();
+  else {
+    hero.pos.set(342,.2,53);
+    hero.flying = false;
+    camPos.set(P.pos.x, 3, P.pos.z + 6);
+    toast('港湾广场', 'F 上车 · E 对话 · 黑色夜隼可按 V 起飞');
+  }
+  try { renderer.domElement.requestPointerLock()?.catch(() => {}); } catch (e) {}
   setTimeout(() => { flags.intro = false; }, 60000);
-});
+}
+$('go').addEventListener('click', () => play(true));
+$('walk').addEventListener('click', () => play(false));
 requestAnimationFrame(frame);
 }
 </script>
