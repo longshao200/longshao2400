@@ -209,10 +209,10 @@ function createSignage({THREE, inst, canvasTex, mulberry32}) {
       const cx = x + nx*w/2 + nz*center, cz = z + nz*d/2 - nx*center;
       const ry = Math.atan2(nx,nz), color = screenColors[spot];
       const at = (dist,dy = 0) => [cx+nx*dist, y+dy, cz+nz*dist, ry];
-      screenCases.push([...at(.85), W+.55,H+.5,2.14]);
-      screens[spot].push([...at(2.08), W,H,1]);
-      screenGlows.push([...at(2.17), W+Math.min(13,W*1.5), H+Math.min(14,H*1.7), 1,color]);
-      screenLEDs.push([...at(2.09,H*.5+.15),W*.98,.115,.11,color]);
+      screenCases.push([...at(.53), W+.55,H+.5,2.76]);
+      screens[spot].push([...at(2.27), W,H,1]);
+      screenGlows.push([...at(2.41), W+Math.min(13,W*1.5), H+Math.min(14,H*1.7), 1,color]);
+      screenLEDs.push([...at(2.31,H*.5+.15),W*.98,.115,.11,color]);
     };
     if (Math.abs(x)===38 && w===50 && (z===114 || z===38 || z===-38)) {
       const east=x>0, nx=east?-1:1;
@@ -263,7 +263,10 @@ function createSignage({THREE, inst, canvasTex, mulberry32}) {
       if (!list.length) return;
       const [w,h] = i<4||i===14||i===15 ? [512,1024] : i<8 ? [192,1024] : [768,192];
       const map = canvasTex(w,h,(g,W,H) => screenArt(g,W,H,i));
-      inst(plane,new THREE.MeshBasicMaterial({map,toneMapped:false}),list);
+      // Keep active panels in front of their cases even on 16-bit depth buffers.
+      inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({
+        map, toneMapped:false, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-3
+      }),list);
     });
     inst(new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({color:0x192131,metalness:.55,roughness:.36}),screenCases);
     inst(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({toneMapped:false}),screenLEDs);

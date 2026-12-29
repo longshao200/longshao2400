@@ -214,6 +214,40 @@ function createStreets({THREE, GB, canvasTex, inst, hash2, mulberry32, speckle, 
         }
       }
     }
+    // Projected lane guides over the central boulevard. The two curbside
+    // projectors are solid, while the text and scanning light pass through vehicles.
+    const guides=[];
+    for(const z of [93,-59,-211]) {
+      for(const s of [-1,1]) {
+        const x=s*8.74;
+        addPole(x,z);
+        steel.push([x,3.92,z,0,.21,7.54,.23,zinc],
+                   [x,1.02,z,0,.51,1.72,.51,ink],
+                   [x,6.54,z,0,.45,1.95,.51,ink],
+                   [x,7.52,z,0,.74,.34,.69,slate]);
+        light.push([x-s*.257,6.54,z,0,.074,1.79,.22,ice],
+                   [x,7.72,z,0,.15,.11,.15,0xff4422],
+                   [x,1.57,z,0,.52,.07,.52,orange]);
+        guides.push([0,6.55,z+.08*s,s<0?Math.PI:0,16.85,2.12,1]);
+      }
+    }
+    const guide=canvasTex(1536,192,g=>{
+      const tint=['#ff6241','#64fbff','#ffe7ad'];
+      for(let i=0;i<3;i++) {
+        const x=i*512;
+        g.fillStyle='rgba(0,16,31,.82)';g.fillRect(x+3,2,504,188);
+        g.fillStyle=tint[i];g.fillRect(x+5,4,500,6);
+        g.fillRect(x+5,178,500,3);
+        g.font='900 72px sans-serif';g.fillText(['↖ 西港','↑ 北岸','↗ 广场'][i],x+37,99,425);
+        g.font='bold 31px monospace';g.fillText(['DOCKS   /  04','NORTH   /  01','PLAZA   /  09'][i],x+47,151);
+        for(let j=0;j<6;j++)g.fillRect(x+415+j*11,32,5,70-j*9);
+      }
+      g.fillStyle='rgba(0,0,0,.28)';
+      for(let y=0;y<192;y+=4)g.fillRect(0,y,1536,1);
+    });
+    inst(new THREE.PlaneGeometry(),new THREE.MeshBasicMaterial({
+      map:guide, transparent:true, opacity:.93, toneMapped:false, depthWrite:false
+    }),guides,{receive:false});
     inst(cube,new THREE.MeshStandardMaterial({metalness:.45,roughness:.48}),steel);
     inst(cube,new THREE.MeshStandardMaterial({emissive:0xd44608,emissiveIntensity:.47,metalness:.28,roughness:.44}),paint);
     inst(cube,new THREE.MeshBasicMaterial({toneMapped:false}),light,{receive:false});

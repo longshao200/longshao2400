@@ -78,6 +78,12 @@ test('on foot the Blender character can be inspected, aim and fire',()=>{
     assert.ok(gun.userData.muzzle.position.z>0);
   }
   assert.ok(u.guns[1].visible);
+  press('KeyQ'); tick(5);
+  assert.ok(u.R.el.rotation.z > .8);
+  assert.equal(nodes.hud.style.opacity, '0');
+  release('KeyQ'); tick(10);
+  assert.equal(u.R.el.rotation.z, 0);
+  assert.equal(nodes.hud.style.opacity, '');
   canvas.mousedown({button:2}); tick(15);
   assert.ok(camera.fov<fov && u.R.sh.rotation.x < -1);
   canvas.mousedown({button:0}); tick();

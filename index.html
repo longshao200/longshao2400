@@ -236,7 +236,7 @@ Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, n
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
 // Local sign spill tracks the brightly lit zone around the driver.
-const rimLight = new THREE.PointLight(0x11cfff, 2.5, 11, 1.6);
+const rimLight = new THREE.PointLight(0x37cfff, 2.7, 11, 1.6);
 const warmLight = new THREE.PointLight(0xff4c28, 1.65, 10, 1.5);
 scene.add(rimLight,warmLight);
 const rain = createRain({THREE,renderer,scene,camera,canvasTex,mulberry32});
@@ -2329,6 +2329,19 @@ function updateFoot(dt) {
   for (let i = 1; i < 4; i++) u.guns[i].visible = P.wep === i;
   u.chute.visible = P.chute;
   animHuman(P.h, dt, { speed: Math.hypot(P.vx, P.vz), aim: aiming && !swim, armed, two: armed && GUNS[P.wep].two, pitch: -camPitch * 0.9, air: !P.onG && !P.chute && !swim });
+  // The wrist and weapon share a pivot. Restore the combat pose before aiming.
+  u.R.el.rotation.z = u.L.el.rotation.z = u.head.rotation.z = 0;
+  if (inspecting() && P.onG && Math.hypot(P.vx,P.vz)<.25) {
+    const breathe = Math.sin(now*2.3);
+    u.spine.rotation.y = .09;
+    u.spine.rotation.x = .012 + breathe*.012;
+    u.head.rotation.y = -.30;
+    u.head.rotation.z = -.047;
+    u.L.sh.rotation.set(.075,0,.12);
+    u.L.el.rotation.set(-.43,0,-.14);
+    u.R.sh.rotation.set(armed ? -.40 : -.08,0,-.115);
+    u.R.el.rotation.set(armed ? -1.53 : -.27,0,armed ? .995 : .20);
+  }
   if (P.chute) { u.L.sh.rotation.set(-2.7, 0, 0.3); u.R.sh.rotation.set(-2.7, 0, -0.3); }
   if (swim) { u.body.rotation.x = -1.2; u.body.position.y = 0.9; }
   P.h.position.copy(P.pos); P.h.rotation.y = P.yaw;
@@ -2425,7 +2438,7 @@ function managePeds(dt) {
 
 // ================= spawn content
 const hero = new Car('hero', -228, 520, PI, 'parked');
-const streetStart = new V3(3.4,0,132);
+const streetStart = new V3(3.4,0,125);
 hero.pos.copy(streetStart);
 hero.flying = false;
 camera.position.copy(streetStart);
@@ -2435,7 +2448,14 @@ hero.isFixed = true;
   const px = blockC(PLAZA[0]), pz = blockC(PLAZA[1]);
   for (const [k, ox] of [['vanta', -18], ['kaze', -6], ['brute', 6], ['strata', 18]]) { const c = new Car(k, px + ox, pz + 16, PI, 'parked'); c.isFixed = true; }
   const pc = new Car('police', px + 24, pz - 18, 0, 'parked'); pc.isFixed = true;
-  for (let i = 0; i < 30; i++) { const c = new Car(TRAFFIC_KEYS[i % TRAFFIC_KEYS.length], 0, 0, 0, 'traffic'); c.isFixed = true; c.trafficCar = true; randomTrafficSpot(c, 40); }
+  // Give the station a moving queue while keeping the spawn clear.
+  const queue = [[-1,97], [1,86], [1,48], [-1,57], [-1,32]];
+  for (let i = 0; i < 30; i++) {
+    const c = new Car(TRAFFIC_KEYS[i % TRAFFIC_KEYS.length], 0, 0, 0, 'traffic');
+    c.isFixed = true; c.trafficCar = true;
+    if (i < queue.length) setTraffic(c, 'z', queue[i][0], 5, queue[i][1]);
+    else randomTrafficSpot(c, 40);
+  }
   for (let i = 0; i < 4; i++) { const c = new Car('police', 0, 0, 0, 'traffic'); c.isFixed = true; c.patrol = true; randomTrafficSpot(c, 60); }
   for (let i = 0; i < 16; i++) { // curbside parked cars
     const ax = Math.random() < 0.5 ? 'x' : 'z', line = LINES[1 + ((Math.random() * (NB - 1)) | 0)], along = blockC((Math.random() * NB) | 0) + rr(-18, 18), side = Math.random() < 0.5 ? 1 : -1;
@@ -2450,7 +2470,15 @@ hero.isFixed = true;
   for (const n of ISLAND_NPCS) { const p = new Ped('local', { name: n.name, title: n.title, look: n.look, tree: n.tree, yaw: n.yaw, pos: new V3(n.pos[0], groundAt(n.pos[0], n.pos[2]), n.pos[2]) }); p.yaw = n.yaw; }
   for (const [k, x, z, y] of [['hatch', 240, -1900, 0], ['pickup', 216, -1840, PI], ['sedan', 300, -1973, PI / 2]]) { const c = new Car(k, x, z, y, 'parked'); c.isFixed = true; }
   for (const n of KEY_NPCS) { const p = new Ped('vendor', { name: n.name, title: n.title, look: n.look, tree: n.tree, yaw: n.yaw, pos: new V3(...n.pos) }); p.yaw = n.yaw; }
-  for (let i = 0; i < 36; i++) { const p = new Ped('civ'); let bi2, bj2; do { bi2 = (Math.random() * NB) | 0; bj2 = (Math.random() * NB) | 0; } while (bi2 === PLAZA[0] && bj2 === PLAZA[1]); p.placeOnBlock(bi2, bj2); }
+  for (let i = 0; i < 36; i++) { const p = new Ped('civ'); let bi2, bj2; do { bi2 = (Math.random() * NB) | 0; bj2 = (Math.random() * NB) | 0; } while (bi2 === PLAZA[0] && bj2 === PLAZA[1]); p.placeOnBlock(bi2, bj2);
+    if (i < 8) {
+      const east = i % 2;
+      p.placeOnBlock(4+east,6);
+      p.dir = i%4 < 2 ? 1 : -1;
+      p.k = east ? (p.dir>0?2:3) : (p.dir>0?0:1);
+      p.pos.set((east?1:-1)*(38-SWO),.2, 99+Math.floor(i/2)*7.4+east*3.6);
+    }
+  }
   // a few people hanging around the plaza
   for (let i = 0; i < 4; i++) { const p = new Ped('civ'); p.placeOnBlock(PLAZA[0], PLAZA[1]); }
   // plaza decor
@@ -2466,6 +2494,9 @@ hero.isFixed = true;
 
 // ================= input
 const keys = {};
+function inspecting() {
+  return P.mode==='foot' && keys.KeyQ && !dlg && !mouseR && !mouseL && !P.chute && !P.swim;
+}
 let mdx = 0, mdy = 0, camYaw = PI, camPitch = 0.18, camOff = 0, camOffT = 0, locked = false, started = false, showKeys = true;
 addEventListener('keydown', (e) => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
@@ -2566,6 +2597,7 @@ const tagEls = new Map();
 function showLock() { const L = $('lock'); if (lockTarget) { const p = (lockTarget.isDrone ? lockTarget.pos.clone() : lockTarget.pos.clone().setY(lockTarget.pos.y + 1)).project(camera); L.style.display = p.z < 1 ? 'block' : 'none'; L.style.left = (p.x + 1) / 2 * innerWidth + 'px'; L.style.top = (1 - p.y) / 2 * innerHeight + 'px'; } else L.style.display = 'none'; }
 let xhTick = 0;
 function updateHUD(dt) {
+  $('hud').style.opacity = inspecting() ? '0' : '';
   if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').style.opacity = 0; }
   hurtA = Math.max(0, hurtA - dt * 0.8); $('hurt').style.opacity = Math.max(hurtA, P.hp < 30 ? 0.35 + Math.sin(now * 5) * 0.1 : 0);
   if (hitmT > 0) { hitmT -= dt; if (hitmT <= 0) $('hitm').style.opacity = 0; }
@@ -2649,9 +2681,9 @@ function updateCamera(dt) {
   if (P.mode === 'foot') {
     if (!dlg) { const sens = mouseR ? 0.0013 : 0.0024; camYaw -= mdx * sens; camPitch = clamp(camPitch + mdy * sens * 0.85, -0.9, 1.2); }
     const armed = P.wep > 0, aimZoom = armed && mouseR;
-    const dist = aimZoom ? 2.5 : armed ? 3.4 : 4.6, side = armed ? 0.7 : 0.35;
+    const dist = aimZoom ? 1.78 : armed ? 3.1 : 3.72, side = aimZoom ? .51 : armed ? .67 : .3;
     const rx = -Math.cos(camYaw), rz = Math.sin(camYaw);
-    const piv = new V3(P.pos.x + rx * side, P.pos.y + 1.65, P.pos.z + rz * side);
+    const piv = new V3(P.pos.x + rx * side, P.pos.y + 1.53, P.pos.z + rz * side);
     const back = new V3(-Math.sin(camYaw) * Math.cos(camPitch), Math.sin(camPitch), -Math.cos(camYaw) * Math.cos(camPitch));
     let d = dist; const wh = wallHit(piv, back, dist); if (wh < d) d = Math.max(0.4, wh - 0.25);
     want.copy(piv).addScaledVector(back, d);
@@ -2661,12 +2693,12 @@ function updateCamera(dt) {
       camPos.lerp(want, 1 - Math.exp(-dt * 5)); camLook.lerp(look, 1 - Math.exp(-dt * 5)); }
     else { camPos.lerp(want, 1 - Math.exp(-dt * 25)); camLook.copy(look); }
     wantFov = aimZoom ? 42 : 62;
-    if (keys.KeyQ && !dlg && !mouseR && !mouseL && !P.chute && !P.swim) {
+    if (inspecting()) {
       // A front three-quarter view while inspecting clothes and equipment.
-      const theta = P.yaw - .43;
-      camLook.copy(P.pos).y += 1.31;
+      const theta = P.yaw - .39;
+      camLook.copy(P.pos).y += 1.39;
       const front = new V3(Math.sin(theta), .12, Math.cos(theta)).normalize();
-      const range = Math.min(1.74, Math.max(.48,wallHit(camLook,front,1.95)-.15));
+      const range = Math.min(1.56, Math.max(.48,wallHit(camLook,front,1.95)-.15));
       camPos.copy(camLook).addScaledVector(front,range);
       wantFov = 39;
     }
@@ -2677,12 +2709,12 @@ function updateCamera(dt) {
     const velHead = v.speed() > 3 ? Math.atan2(v.vel.x, v.vel.z) : v.yaw, baseHead = v.vF < -1 ? v.yaw : velHead;
     camHead += angDiff(camHead, v.yaw + angDiff(v.yaw, baseHead) * 0.5) * Math.min(1, dt * 4);
     const h = camHead + camOff, sp = v.speed();
-    const d = v === hero ? (v.flying ? 6.6 : 6.45) + sp*.018 : 7.2 + sp * 0.04;
+    const d = v === hero ? (v.flying ? 7.04 : 6.92) + sp*.018 : 7.2 + sp * 0.04;
     want.set(v.pos.x - Math.sin(h) * d, v.pos.y + 2.5 + sp * 0.006, v.pos.z - Math.cos(h) * d);
     look.set(v.pos.x + Math.sin(h) * 3, v.pos.y + 1.2, v.pos.z + Math.cos(h) * 3);
     if (v === hero) {
-      want.y = v.pos.y + (v.flying ? 2.43 : 1.98) + sp*.008;
-      look.y = v.pos.y + (v.flying ? 1.04 + v.vy*.03 : 1.20);
+      want.y = v.pos.y + (v.flying ? 2.58 : 2.16) + sp*.008;
+      look.y = v.pos.y + (v.flying ? .88 + v.vy*.03 : 1.11);
       // Compensate spring lag so the car stays framed during vertical motion.
       const lead = v.flying ? v.vy : 0;
       camPos.y += lead*dt; camLook.y += lead*dt;
@@ -2801,7 +2833,7 @@ function step(dt) {
 function frame(t) {
   requestAnimationFrame(frame);
   const raw = (t - last) / 1000, dt = Math.min(0.05, Math.max(0, raw)); last = t; now += dt;
-  if (started && raw > 0) { fpsAcc += raw; fpsN++; if (fpsAcc > 2) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; if (fps < 32) lowT++; else lowT = 0; if (lowT >= 2 && quality > 0) { quality--; lowT = 0;
+  if (started && raw > 0 && raw < 1) { fpsAcc += raw; fpsN++; if (fpsAcc > 2) { const fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; if (fps < 32) lowT++; else lowT = 0; if (lowT >= 2 && quality > 0) { quality--; lowT = 0;
     if (quality === 1) { pixelRatio = Math.min(1,pixelRatio); renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
     else { sun.castShadow = false; pixelRatio *= .78; renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); }
     toast('已降低画质', '保持流畅'); } } }
@@ -2826,6 +2858,16 @@ function frame(t) {
   const tint = Math.sin(tp.z*.174+tp.x*.096);
   rimLight.position.set(tp.x+3.6,tp.y+3.5,tp.z+1.7+tint*2.8);
   warmLight.position.set(tp.x-3.3,tp.y+2.6,tp.z-1.7+tint);
+  if (started && P.mode==='foot') {
+    // Soft shop-window spill across the character, independent of street orientation.
+    const side = inspecting() ? 1 : -1;
+    warmLight.position.copy(P.pos).add(new V3(Math.sin(P.yaw)*side*2.7,2.7,Math.cos(P.yaw)*side*2.7));
+    warmLight.color.setHex(0xffb197);
+    warmLight.intensity = inspecting() ? .54 : 1.14;
+  } else {
+    warmLight.color.setHex(0xff4c28);
+    warmLight.intensity = 1.65;
+  }
   rain.draw(now, !started ? hero : P.mode==='car'?P.veh:null, quality);
 }
 function start(data) {
@@ -2869,9 +2911,9 @@ function play(mode) {
   else if (mode === 'drive') {
     launchHero();
     hero.pos.copy(streetStart); hero.flying=false;
-    camPos.copy(streetStart).add(new V3(-1.65,2,6.45));
-    camLook.copy(streetStart).add(new V3(0,1.2,-3));
-    camOff=.24; camOffT=1.3;
+    camPos.copy(streetStart).add(new V3(2.32,2.16,6.92));
+    camLook.copy(streetStart).add(new V3(0,1.11,-3));
+    camOff=.32; camOffT=1.6;
   } else {
     P.pos.set(streetStart.x+2.6,0,streetStart.z);
     P.h.visible=true;
