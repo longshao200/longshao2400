@@ -37,12 +37,12 @@ function makeAfterglowCar(blob, dot) {
   const lit = color => new T.MeshBasicMaterial({ color, side: T.DoubleSide, toneMapped: false });
   const metal = (color, metalness, roughness, envMapIntensity = 1) =>
     new T.MeshStandardMaterial({ color, metalness, roughness, envMapIntensity, side: T.DoubleSide });
-  const paint = new T.MeshPhysicalMaterial({ color: 0x222936, metalness: .81, roughness: .18,
+  const paint = new T.MeshPhysicalMaterial({ color: 0x273543, metalness: .81, roughness: .18,
     clearcoat: .85, clearcoatRoughness: .07, envMapIntensity: 1.29, side: T.DoubleSide });
   const materials = {
-    paint, glass: metal(0x101722, .88, .065, 1.51), rim: metal(0x8c9ab2, .84, .23, 1.22),
+    paint, bronze: metal(0xc99054,.67,.26,1.56), glass: metal(0x101722, .88, .065, 1.51), rim: metal(0x8c9ab2, .84, .23, 1.22),
     carbon: metal(0x181b24, .43, .43), tyre: metal(0x14141b, .15, .77), vent: lit(0x06050a),
-    tail: lit(0xff005e), heart: lit(0xff84ac), ice: lit(0xd3f8ff), heat: lit(0xff7823), boost: lit(0x76ffff)
+    tail: lit(0xff1104), heart: lit(0xffb593), ice: lit(0xd3f8ff), heat: lit(0xff7823), boost: lit(0x76ffff)
   };
   const paints = [], wheels = [], front = [];
   for (const [name, data] of Object.entries(parts)) {
@@ -59,7 +59,7 @@ function makeAfterglowCar(blob, dot) {
   car.add(shadow);
   const glow = (color, opacity) => new T.SpriteMaterial({ map: dot, color, opacity,
     transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false });
-  const pink = glow(0xff0054, .48), cyan = glow(0x0ee7ff, .84), white = glow(0xc5eaff, .68);
+  const red = glow(0xff0801, .48), cyan = glow(0x0ee7ff, .84), white = glow(0xc5eaff, .68);
   function flare(mat, x, y, z, w, h) {
     const sprite = new T.Sprite(mat);
     sprite.position.set(x, y, z);
@@ -78,7 +78,7 @@ function makeAfterglowCar(blob, dot) {
   for (const s of [-1, 1]) {
     for (const z of [-1, 1]) {
       const pivot = new T.Group(), rim = wheel.clone();
-      pivot.position.set(s * (z > 0 ? .852 : .907), .367, z * 1.43);
+      pivot.position.set(s * (z > 0 ? .866 : .90), .36, z * 1.43);
       rim.scale.x = s;
       pivot.add(rim);
       wheels.push(rim);
@@ -92,26 +92,27 @@ function makeAfterglowCar(blob, dot) {
       aura.scale.set(.63, 1.49, 1);
       jets.add(cone, cap, aura);
     }
-    flare(white, s * .72, .49, 2.39, .87, .41);
-    flare(pink, s * .708, .72, -2.39, 1.02, .39);
-    flare(pink, s * .365, .677, -2.385, .6, .155);
-    flare(cyan, s * .318, .443, -2.47, .97, .83);
+    flare(white, s * .764, .605, 2.394, .86, .41);
+    flare(red, s * .83, .72, -2.453, 1.31, .67);
+    flare(red, s * .65, .70, -2.43, 1.24, .236);
+    flare(cyan, s * .646, .265, -2.475, .81, .64);
   }
+  flare(red, 0, .39, -2.48, .79, .38);
   function updateLights(c) {
     jets.visible = !!c.flying && !c.dead;
     shadow.visible = !c.air && !c.flying;
     thrust.opacity = c.boosting ? .67 : .28;
     jetGlow.opacity = c.boosting ? .95 : .72;
     const brake = c.inp.t < 0 || (c.inp.hb && c.vF > 1);
-    pink.opacity = c.dead ? 0 : brake ? .92 : .53;
+    red.opacity = c.dead ? 0 : brake ? .92 : .53;
     white.visible = !c.dead;
-    materials.tail.color.setHex(c.dead ? 0x150403 : brake ? 0xff1612 : 0xff005e).convertSRGBToLinear();
-    materials.heart.color.setHex(c.dead ? 0x050100 : brake ? 0xffdab7 : 0xff8fbd).convertSRGBToLinear();
+    materials.tail.color.setHex(c.dead ? 0x150403 : brake ? 0xff2417 : 0xff1104).convertSRGBToLinear();
+    materials.heart.color.setHex(c.dead ? 0x050100 : brake ? 0xffecd8 : 0xffba98).convertSRGBToLinear();
     materials.heat.visible = materials.ice.visible = !c.dead;
     materials.boost.visible = cyan.visible = !!c.boosting && !c.dead;
   }
   materials.boost.visible = cyan.visible = false;
   car.userData = { body, paints, wheels, front, siren: null, updateLights, heroPaint: paint,
-    dims: { W: 2.14, H: 1.22, L: 4.8 } };
+    dims: { W: 2.13, H: 1.34, L: 4.86 } };
   return car;
 }

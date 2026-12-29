@@ -10,5 +10,5 @@ const html = read('index.html').replace(/<script src="([^"]+)"><\/script>/g, (_,
 if (/<script src=|<link[^>]+https?:/.test(html)) throw Error('External dependencies remain');
 for (const [, source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(source);
 mkdirSync('dist', {recursive:true});
-writeFileSync('dist/Afterglow.html', html);
-console.log('Built offline game dist/Afterglow.html');
+writeFileSync('dist/Rainfall.html', html);
+console.log('Built offline game dist/Rainfall.html');
