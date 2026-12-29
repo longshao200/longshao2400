@@ -1,12 +1,13 @@
 function createSignage({THREE, inst, canvasTex, mulberry32}) {
   // Harbor City media walls. Each spot is a single instanced batch, from artwork
   // drawn once at startup. Use an independent seed to preserve the city layout.
-  const screens = Array.from({ length: 14 }, () => []);
+  const screens = Array.from({ length: 18 }, () => []);
   const screenCases = [], screenGlows = [], screenLEDs = [];
   const screenColors = [
     0xff3797, 0x64dfff, 0xff8544, 0x987bff,
     0xf93726, 0x17cbff, 0xfc35b2, 0xffb240,
-    0x5ef7ff, 0xff4077, 0xffb447, 0x9cafff, 0xf32355, 0x2bcefc
+    0x5ef7ff, 0xff4077, 0xffb447, 0x9cafff, 0xf32355, 0x2bcefc,
+    0xff5e36, 0x64fcfb, 0xa6f4ff, 0xff4241
   ];
 
   function screenArt(g, W, H, spot) {
@@ -35,7 +36,55 @@ function createSignage({THREE, inst, canvasTex, mulberry32}) {
     };
     g.fillStyle = ink; g.fillRect(0,0,W,H);
     g.save();
-    if (art) {
+    if (spot === 14 || spot === 15) {
+      // Suspended-eye optics and maritime weather campaigns.
+      g.scale(W/512,H/1024);
+      g.fillStyle=wash('#060b19','#0a1d28','#152b39',ink);g.fillRect(0,0,512,1024);
+      for(let j=0;j<36;j++){
+        g.save();g.translate(256,429);g.rotate(j*Math.PI/18);
+        g.fillStyle=j%6?'#20323b':color;g.fillRect(-1.5,172,3,j%6?32:64);g.restore();
+      }
+      glow(color,26);
+      circle(256,429,160,color,4);
+      circle(256,429,113,color,12);
+      glow(color,0);
+      circle(256,429,102,ink);
+      if(spot===14){
+        for(let j=0;j<7;j++) {
+          g.save();g.translate(256,429);g.rotate(j*Math.PI*2/7);
+          path('M61 4 L159 -133 L194 -114 L66 28Z',j%3?color:paper);g.restore();
+        }
+        circle(256,429,44,paper);circle(249,422,32,'#ffd599');circle(233,408,12,paper);
+        label('SPECTRA',256,111,95,paper,438);
+        label('赤   道   光   学',256,191,55,color,430);
+        label('EYE / 9',256,794,125,paper,447,true);
+        label('夜  间  视  野  强  化',256,863,34,paper,434);
+      }else{
+        path('M202 459 L256 298 L315 459 L256 493 Z',color);
+        circle(256,462,52,color);
+        path('M225 458 Q229 491 256 489',ink,8);
+        label('AQUA',256,142,128,paper,425);
+        label('港 湾 气 象 台',256,751,64,color,432);
+        label('92%',256,882,148,paper,406);
+      }
+      g.fillStyle=color;g.fillRect(39,931,434,10);
+      label('H A R B O R    //    D I S T R I C T   0 6',256,985,20,paper,429);
+    } else if (spot===16 || spot===17) {
+      g.scale(W/768,H/192);
+      g.fillStyle=spot===16?'#0b3447':'#290f1a';g.fillRect(0,0,768,192);
+      g.fillStyle=color;g.fillRect(11,12,746,5);g.fillRect(11,174,746,5);
+      glow(color,18);
+      if(spot===16) {
+        label('湾 岸 线   /   南 站',327,99,78,paper,580);
+        label('H A R B O R L I N E   •   S O U T H',330,153,36,color,560);
+        path('M626 99 H713 M672 49 L722 99 L672 149',paper,14);
+      } else {
+        label('赤 塔 夜 市',387,105,94,paper,480);
+        label('A F T E R   D A R K    •    0 4',387,154,31,color,446);
+        for(const x of [30,632])for(let j=0;j<3;j++)
+          path('M'+(x+j*31)+' 143 l27 -93 h17 l-27 93Z',color);
+      }
+    } else if (art) {
       g.scale(W/512,H/1024);
       g.fillStyle = wash(ink,color,ink); g.fillRect(0,0,512,1024);
 
@@ -160,11 +209,25 @@ function createSignage({THREE, inst, canvasTex, mulberry32}) {
       const cx = x + nx*w/2 + nz*center, cz = z + nz*d/2 - nx*center;
       const ry = Math.atan2(nx,nz), color = screenColors[spot];
       const at = (dist,dy = 0) => [cx+nx*dist, y+dy, cz+nz*dist, ry];
-      screenCases.push([...at(.51), W+.65,H+.7,1.23]);
-      screens[spot].push([...at(1.36), W,H,1]);
-      screenGlows.push([...at(1.44), W+Math.min(13,W*1.5), H+Math.min(14,H*1.7), 1,color]);
-      screenLEDs.push([...at(1.37,H*.5+.17),W*.98,.115,.11,color]);
+      screenCases.push([...at(.85), W+.55,H+.5,2.14]);
+      screens[spot].push([...at(2.08), W,H,1]);
+      screenGlows.push([...at(2.17), W+Math.min(13,W*1.5), H+Math.min(14,H*1.7), 1,color]);
+      screenLEDs.push([...at(2.09,H*.5+.15),W*.98,.115,.11,color]);
     };
+    if (Math.abs(x)===38 && w===50 && (z===114 || z===38 || z===-38)) {
+      const east=x>0, nx=east?-1:1;
+      const ad = z===114 ? east?0:15 : z===38 ? east?15:14 : east?14:1;
+      // Place human-scale marquees below the lower canopy. The tall panel
+      // is turned towards traffic approaching from the adjacent intersection.
+      wall(0,1,ad,15.6,30,29,.207*nx);
+      wall(0,1,east?16:17,18,3.8,7.16,.207*nx);
+      wall(0,1,east?4:5,6,h*.53,h*.49,-.173*nx);
+      wall(nx,0,east?16:17,18,3.5,6.54,-.112*nx);
+      wall(nx,0,east?1:14,18,36,40,.163*nx);
+      wall(nx,0,east?6:4,7,41,42,-.17*nx);
+      wall(0,-1,east?17:16,22,4.5,14.34,-.14*nx);
+      return;
+    }
     const front = x===-190 && z===266 ? 0 : x===-266 && z===266 ? 3 : x===-114 && z===342 ? 1 : -1;
     if (front >= 0) {
       const W = Math.min(w*.71, h*.24), H = W*2.25;
@@ -198,7 +261,7 @@ function createSignage({THREE, inst, canvasTex, mulberry32}) {
     const plane = new THREE.PlaneGeometry(1,1);
     screens.forEach((list,i) => {
       if (!list.length) return;
-      const [w,h] = i<4 ? [512,1024] : i<8 ? [192,1024] : [768,192];
+      const [w,h] = i<4||i===14||i===15 ? [512,1024] : i<8 ? [192,1024] : [768,192];
       const map = canvasTex(w,h,(g,W,H) => screenArt(g,W,H,i));
       inst(plane,new THREE.MeshBasicMaterial({map,toneMapped:false}),list);
     });

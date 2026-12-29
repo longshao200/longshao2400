@@ -15,36 +15,78 @@ const el = () => ({
   addEventListener(name,fn) { this[name]=fn; },
   remove:noop,append:noop,prepend:noop,getContext:()=>ctx
 });
-const nodes = {}, events = {}, values = new Map();
-const THREE = {...require('../vendor/three.min.js'),
-  WebGLRenderer:class { domElement=el(); shadowMap={}; setPixelRatio(){} setSize(){} render(){} },
-  PMREMGenerator:class {fromScene(){return {texture:null}} dispose(){}}
-};
-const sandbox = vm.createContext({
-  window:{THREE}, THREE, document:{body:el(),getElementById:id=>nodes[id]??=el(),
-    addEventListener:noop, createElement:el,createTextNode:noop},
-  performance, Math, atob, console, innerWidth:1280, innerHeight:720, devicePixelRatio:1,
-  Path2D:class {}, requestAnimationFrame:noop, setTimeout:noop,
-  addEventListener:(key,fn)=>events[key]=fn,
-  localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)}
+function world() {
+  const nodes = {}, events = {}, values = new Map();
+  const THREE = {...require('../vendor/three.min.js'),
+    WebGLRenderer:class { domElement=el(); shadowMap={}; setPixelRatio(){} setSize(){} render(){} },
+    PMREMGenerator:class {fromScene(){return {texture:null}} dispose(){}}
+  };
+  const sandbox = vm.createContext({
+    window:{THREE}, THREE, document:{body:el(),getElementById:id=>nodes[id]??=el(),
+      addEventListener:noop, createElement:el,createTextNode:noop},
+    performance, Math, atob, console, innerWidth:1280, innerHeight:720, devicePixelRatio:1,
+    Path2D:class {}, requestAnimationFrame:noop, setTimeout:noop,
+    addEventListener:(key,fn)=>events[key]=fn,
+    localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)}
+  });
+  const html = read('index.html');
+  for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
+    if (!file.startsWith('vendor/')) vm.runInContext(read(file), sandbox, {filename:file});
+  }
+  const game = html.split('<script>')[1].split('</script>')[0];
+  vm.runInContext(game.slice(0,game.lastIndexOf('}'))+`
+    window.state = {P,hero,step,updateCamera,viaduct,groundAt,skyRoute,updateHUD,
+      streetStart,camera,canvas:renderer.domElement,lock:()=>{locked=true},run:()=>skyRun, service, cars, jets,helis, launchHero, race:()=>race};
+  }`, sandbox, {filename:'index.html'});
+  const {P,hero,step,updateCamera,viaduct,groundAt,skyRoute,updateHUD,run,launchHero,jets,helis,race} = sandbox.window.state;
+  const press = code => events.keydown({code, preventDefault:noop});
+  const release = code => events.keyup({code});
+  const tap = code => {press(code);release(code)};
+  function tick(n=1) {
+    for (let i=0; i<n; i++) {step(1/60);updateCamera(1/60);}
+    updateHUD(.016);
+  }
+  return {sandbox, nodes, events, values, THREE, tick, press, release, tap, ...sandbox.window.state};
+}
+
+test('street launch starts parked on the boulevard, supports leaving and re-entering',()=>{
+  const {nodes, hero, streetStart, P, tick, tap} = world();
+  nodes.drive.click(); tick();
+  assert.equal(P.veh,hero);
+  assert.ok(!hero.flying && !P.h.visible);
+  assert.ok(hero.pos.distanceTo(streetStart)<.5);
+  tap('KeyF'); tick();
+  assert.ok(P.h.visible && !P.veh);
+  tap('KeyF'); tick();
+  assert.equal(P.veh,hero);
 });
-const html = read('index.html');
-for (const [,file] of html.matchAll(/<script src="([^"]+)"/g)) {
-  if (!file.startsWith('vendor/')) vm.runInContext(read(file), sandbox, {filename:file});
-}
-const game = html.split('<script>')[1].split('</script>')[0];
-vm.runInContext(game.slice(0,game.lastIndexOf('}'))+`
-  window.state = {P,hero,step,updateCamera,viaduct,groundAt,skyRoute,updateHUD,
-    run:()=>skyRun, service, cars, jets,helis, launchHero, race:()=>race};
-}`, sandbox, {filename:'index.html'});
-const {P,hero,step,updateCamera,viaduct,groundAt,skyRoute,updateHUD,run,launchHero,jets,helis,race} = sandbox.window.state;
-const press = code => events.keydown({code, preventDefault:noop});
-const release = code => events.keyup({code});
-const tap = code => {press(code);release(code)};
-function tick(n=1) {
-  for (let i=0; i<n; i++) {step(1/60);updateCamera(1/60);}
-  updateHUD(.016);
-}
+
+test('on foot the Blender character can be inspected, aim and fire',()=>{
+  const {nodes, hero, P, camera, lock, canvas, events, tick, press, release, tap} = world();
+  nodes.walk.click(); tick(30);
+  assert.ok(P.h.visible && P.pos.distanceTo(hero.pos)<4.5);
+  const distance = () => camera.position.distanceTo(P.pos);
+  const before = distance();
+  press('KeyQ'); tick(30);
+  assert.ok(distance()<before && camera.position.z<P.pos.z);
+  release('KeyQ'); tick(30);
+  assert.ok(distance()>before-.25);
+  lock(); tap('Digit1'); tick(20);
+  const u=P.h.userData, fov=camera.fov, mag=P.ammo[1].mag;
+  for (const gun of u.guns.slice(1)) {
+    assert.equal(gun.parent,u.R.hand);
+    assert.ok(gun.userData.muzzle.position.z>0);
+  }
+  assert.ok(u.guns[1].visible);
+  canvas.mousedown({button:2}); tick(15);
+  assert.ok(camera.fov<fov && u.R.sh.rotation.x < -1);
+  canvas.mousedown({button:0}); tick();
+  events.mouseup({button:0}); events.mouseup({button:2});
+  assert.equal(P.ammo[1].mag,mag-1);
+});
+
+const {P,hero,viaduct,groundAt,skyRoute,run,launchHero,jets,helis,race,
+       sandbox,nodes,values,THREE,tick,press,release,tap} = world();
 test('flight launch, throttle, boost, steering and controlled descent',()=>{
   nodes.go.click(); tick();
   assert.equal(P.veh,hero); assert.equal(hero.pos.y,83);
@@ -101,10 +143,10 @@ test('original ground race and aircraft still accessible',()=>{
 test('the custom clearcoat receives the purchased paint and survives restoration',()=>{
   launchHero(); hero.flying=false; hero.pos.set(342,.2,53);
   tap('KeyF');
-  const before=P.money;
+  const before=P.money, oldColor=hero.color;
   sandbox.window.state.service('paint');
   assert.equal(P.money,before-200);
-  assert.notEqual(hero.color,0x222936);
+  assert.notEqual(hero.color,oldColor);
   hero.restore();
   const expected = new THREE.Color(hero.color).convertSRGBToLinear();
   for (const mesh of hero.mesh.userData.paints) {

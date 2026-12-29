@@ -1,4 +1,4 @@
-// Port Ward. Windows are painted at room scale, trim is instanced across the city.
+// Docklands after dark. Windows are painted at room scale, trim is instanced across the city.
 // Keep the playable footprint clear at street level and reserve the wall centres
 // for advertising. Do not consume the world generator's random stream.
 function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, roofGB, ACs, antennas, blinkPts }) {
@@ -7,30 +7,30 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
   const shells = Array.from({ length: 5 }, () => new GB());
   const palettes = [
     // panel, glass, structural finish, window light
-    ['#354458', '#142335', 0x628299, '#bceaff'],
-    ['#515c68', '#203044', 0xabb7c2, '#e2f3ff'],
-    ['#313c51', '#111d2a', 0x476684, '#95d8ff'],
-    ['#474357', '#242438', 0x92605b, '#ffdfb1'],
-    ['#365155', '#142734', 0x50808b, '#fff3b9']
+    ['#1a3341', '#081720', 0x314955, '#94e6f6'],
+    ['#21303b', '#101922', 0x667580, '#87d3e7'],
+    ['#1c2b37', '#061519', 0x2b5660, '#96fff4'],
+    ['#2a2a34', '#121d2c', 0x78594d, '#ffdaa2'],
+    ['#182e32', '#0a1721', 0x315e6d, '#d8f6ff']
   ];
-  const accents = [0x72faff, 0xff3a51, 0xb1deff, 0xff60bb, 0xffba63];
-  const graphite = 0x283441, titanium = 0x7e8da0;
+  const accents = [0x63f3ff, 0xff3919, 0x95e1ff, 0xef3e58, 0xff774e];
+  const graphite = 0x0d1a24, titanium = 0x4c6772;
   function windows(type) {
     const R = mulberry32(250 + type), [panel, glass, , light] = palettes[type];
     const cells = [];
     for (let r = 0; r < 16; r++) {
-      const busy = R() < .17 ? .85 : .11 + .29 * R();
-      const tint = R() < .82 ? light : R() < .5 ? '#ffe2b2' : '#9cc8fc';
+      const busy = R() < .14 ? .78 : .065 + .235 * R();
+      const tint = R() < .83 ? light : R() < .4 ? '#ffba93' : '#88abed';
       for (let c = 0; c < 8; c++) {
         const on = R() < busy;
-        cells.push({ x: c * 64, y: r * 64, glow: on ? .37 + .63 * R() : .035 + .095 * R(),
+        cells.push({ x: c * 64, y: r * 64, glow: on ? .36 + .6 * R() : .012 + .052 * R(),
           tint, blind: R() > .73, occupied: R() < .87, offset: R() * 31 });
       }
     }
     const pass = emissive => canvasTex(512, 1024, (g, W, H) => {
       function rect(c, x, y, w, h) { g.fillStyle = c; g.fillRect(x, y, w, h); }
       rect(emissive ? '#000' : panel, 0, 0, W, H);
-      const gap = [1, 7, 2, 5, 1][type], sill = [7, 13, 16, 10, 12][type];
+      const gap = [1, 8, 3, 7, 1][type], sill = [4, 11, 17, 8, 14][type];
       const w = 64 - 2 * gap, h = 64 - sill * 2;
       for (const cell of cells) {
         const {x, y, glow, tint, blind, occupied, offset} = cell;
@@ -53,7 +53,23 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
         shade.addColorStop(.20, emissive ? 'rgba(0,0,0,.12)' : 'rgba(192,226,255,.23)');
         shade.addColorStop(1, 'rgba(2,8,16,.63)');
         rect(shade, l, t, w, h);
-        if (emissive && glow > .3) rect('rgba(255,255,255,.66)', l + 5, t + 4, w * .54, 2);
+        if (emissive && glow > .3) {
+          const ceiling = type === 1 ? '#c6ffef' : tint;
+          rect(ceiling,l + 4,t + 3,w * .62,1.5);
+          rect(ceiling,l + 6,t + 7,w * .29,1);
+          if (offset > 15) rect(ceiling,l+w-7,t+h-15,3,8);
+        }
+        if (type === 2 || type === 4) {
+          rect('#0b1921',x,y+49,64,12);
+          for(let k=0; k<4; k++) rect('#2d3a41',x,y+50+k*3,64,1);
+        }
+        if ((x===128||x===384) && type===1) {
+          rect('#102330',x+10,y,41,64);
+          rect('#37434f',x+14,y,3,64);
+          rect('#354755',x+23,y,3,64);
+          rect('#354755',x+44,y,4,64);
+          if (y%256===0) rect('#d05044',x+22,y+47,18,3);
+        }
         if (occupied) {
           rect('rgba(6,10,17,.56)', l + offset, t + h - 7, 15, 7);
           rect('rgba(6,10,17,.4)', l + offset + 4, t + h - 13, 6, 6);
@@ -65,8 +81,8 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
       if (!emissive) speckle(g, W, H, 8000, .075, R);
     }, true);
     return new THREE.MeshStandardMaterial({ map: pass(false), emissiveMap: pass(true),
-      emissive: 0xffffff, emissiveIntensity: 1.64, roughness: type === 0 ? .27 : .38,
-      metalness: .49, envMapIntensity: .58 });
+      emissive: 0xffffff, emissiveIntensity: 1.3, roughness: type === 0 ? .21 : .36,
+      metalness: .56, envMapIntensity: .47 });
   }
 
   // Local axes of a facade are horizontal along the wall, vertical, outward.
@@ -78,7 +94,7 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
     const tall = h > 42, tower = h > 76;
     const form = Math.floor(R() * 5);
     const gb = shells[type];
-    const deck = tall && form !== 1 ? h * (.83 + R() * .07) : h;
+    const deck = tall && form !== 1 ? h * (.81 + R() * .075) : h;
     const levels = Math.max(1, Math.round((deck - base) / 3.45));
     const floor = (deck - base) / levels;
     const texW = 8 * (2.6 + R() * 1.25);
@@ -120,6 +136,29 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
           a, width, height, depth, color, tilt]);
       };
       const post = wide * .44, mid = (start + deck) / 2;
+      // Deep edge-mounted stair cores divide the slab into distinct wings.
+      if (tower && ((side+form)%3 === 0 || landmark)) {
+        const core = post*.87, drop = Math.min(12, deck*.12);
+        const width = Math.min(5.8,wide*.17);
+        face(steel,core,mid, .46,width,deck-start,.96,graphite);
+        face(steel,core+width*.37,mid,1.04,.52,deck-start,.56,trim);
+        face(steel,core-width*.37,mid,1.02,.33,deck-start,.5,titanium);
+        if (landmark) {
+          for (let j = 0; j < 3; j++)
+            face(steel,core-.74+j*.7,mid,1.13,.39,deck-start,.34,j===1?trim:0x2b3b4b);
+          for (let y = start+drop; y < deck-3; y += 7.7) {
+            face(steel,core,y,1.27,width*.95,.56,.5,trim);
+            face(lamps,core+.23,y,1.54,width*.48,.14,.04,y%2<1?neon:0x98f6ff);
+          }
+        }
+        if (form === 3 || landmark && side === 0) {
+          const y = (start+deck+drop)*.5, H=deck-start-drop;
+          face(steel,core,y,1.65,width*.63,H,.23,graphite);
+          face(lamps,core-.2,y,1.8,.44,H-.6,.11,neon);
+          face(lamps,core+.55,y,1.8,.09,H-.6,.11,0xf8ffff);
+          face(halos,core,y,1.91,7.8,H,1,neon);
+        }
+      }
       const primary = side % 2 === axis;
       if (tall || form === 0) {
         const width = form === 1 ? 2.7 : 1.38;
@@ -194,6 +233,14 @@ function createTowers({ THREE, GB, canvasTex, mulberry32, hash2, inst, speckle, 
           lamps.push([cx, y + .5, cz, 0, cw + 3 + i, .15, cd + 2 + i, neon]);
         }
       }
+    }
+    if (tower && (form===2 || landmark)) {
+      // Cantilevered crown station, topped by an overhanging rain visor.
+      const u=cw*.075, v=cd*.08, k=landmark?1:.45;
+      steel.push([cx-u, h+k*2.85, cz+v, 0, cw*.72, .54*k, cd*.53, graphite]);
+      lamps.push([cx-u, h+k*3.23, cz+v, 0, cw*.71,.21*k,cd*.52,neon]);
+      steel.push([cx-u, h+k*3.64, cz+v, 0, cw*.91,.6*k,cd*.61,trim]);
+      for(const s of [-1,1]) steel.push([cx-u+s*cw*.268,h+1.3*k,cz+v,0,cw*.063,2.7*k,cd*.45,graphite]);
     }
     if (tower && (landmark || R() < .6)) {
       const length = (landmark ? 16 : 8) + R() * 18;
